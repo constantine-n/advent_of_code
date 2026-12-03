@@ -107,16 +107,15 @@ fn identify_rotated_square(
     next_y: usize,
     field: &Field,
 ) -> bool {
-    println!("x {}, y {}, next_x {} next_y {}", x, y, next_x, next_y);
-
     let dx = next_x - x;
     let dy = next_y - y;
 
     if next_x < dy || x < dy {
-        println!("out of the bounds dx {} dy {}", dx, dy);
+        println!("out of the bounds x {} y {} dx {} dy {}", x, y, dx, dy);
         return false;
     }
 
+    println!("x {}, y {}, next_x {} next_y {}", x, y, next_x, next_y);
     let br_c = Coordinate {
         x: next_x - dy, // fixed
         y: y + dy + dx, // fixed
@@ -131,12 +130,12 @@ fn identify_rotated_square(
     let br = field_value_at_coordinate(field, &br_c);
 
     println!("bl {} br {}", bl_c.string(), br_c.string());
-    println!("{} {}", bl, br);
+    println!("comparison {} {}", bl, br);
 
     bl & br
 }
 
-fn field_contains_coordinate(field: &Field, coordinate: Coordinate) -> bool {
+fn field_contains_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
     coordinate.x > 0
         && coordinate.y > 0
         && field.len() > coordinate.y
@@ -144,7 +143,7 @@ fn field_contains_coordinate(field: &Field, coordinate: Coordinate) -> bool {
 }
 
 fn field_value_at_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
-    field[coordinate.y][coordinate.x]
+    field_contains_coordinate(field, coordinate) && field[coordinate.y][coordinate.x]
 }
 
 fn print_field(field: &Field) {
