@@ -51,13 +51,13 @@ fn count_squares(field: Field) -> i32 {
                     let distance = next_x - x;
 
                     println!("distance {}", distance);
-                    if field[x].len() < y + distance {
+                    if field[y].len() < y + distance {
                         continue;
                     }
 
-                    let bl = field[x][y + distance];
-                    let br = field[x + distance][y + distance];
-                    let tr = field[x + distance][y];
+                    let bl = field[y + distance][x];
+                    let br = field[y + distance][x + distance];
+                    let tr = field[y][x + distance];
 
                     println!("{} {} {}", bl, br, tr);
                     if bl & br & tr {
