@@ -6,6 +6,12 @@ struct Coordinate {
     y: usize,
 }
 
+impl Coordinate {
+    fn string(&self) -> String {
+        format!("x: {}, y: {}", self.x, self.y)
+    }
+}
+
 fn main() {
     let mut input = String::new();
 
@@ -102,29 +108,18 @@ fn identify_rotated_square(
     field: &Field,
 ) -> bool {
     println!("x {}, y {}, next_x {} next_y {}", x, y, next_x, next_y);
-    let distance = next_x - x;
-
-    println!("field.len() {} y {} distance {}", field.len(), y, distance);
-    if field.len() <= y + distance {
-        println!("continue");
-        return false;
-    }
 
     let dx = next_x - x;
     let dy = next_y - y;
 
-    let tr_c = Coordinate {
-        x: next_x,
-        y: next_y,
-    };
-
-    if x < dx || x < dy {
+    if next_x < dy || x < dy {
+        println!("out of the bounds dx {} dy {}", dx, dy);
         return false;
     }
 
     let br_c = Coordinate {
-        x: x - dx,
-        y: next_y + dx,
+        x: next_x - dy, // fixed
+        y: y + dy + dx, // fixed
     };
 
     let bl_c = Coordinate {
@@ -132,13 +127,13 @@ fn identify_rotated_square(
         y: y + dx,
     };
 
-    let bl = field_contains_coordinate(field, bl_c);
-    let br = field_contains_coordinate(field, br_c);
-    let tr = field_contains_coordinate(field, tr_c);
+    let bl = field_value_at_coordinate(field, &bl_c);
+    let br = field_value_at_coordinate(field, &br_c);
 
-    println!("{} {} {}", bl, br, tr);
+    println!("bl {} br {}", bl_c.string(), br_c.string());
+    println!("{} {}", bl, br);
 
-    bl & br & tr
+    bl & br
 }
 
 fn field_contains_coordinate(field: &Field, coordinate: Coordinate) -> bool {
@@ -148,8 +143,8 @@ fn field_contains_coordinate(field: &Field, coordinate: Coordinate) -> bool {
         && field[0].len() > coordinate.x
 }
 
-fn field_value_at_coordinate(field: &Field, coordinate: Coordinate) -> bool {
-    field[coordinate.x][coordinate.y]
+fn field_value_at_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
+    field[coordinate.y][coordinate.x]
 }
 
 fn print_field(field: &Field) {
