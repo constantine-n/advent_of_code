@@ -43,5 +43,5 @@ fn count(numbers: &Vec<i32>) -> HashMap<i32, i32> {
         };
     }
 
-    return counted_numbers;
+    counted_numbers
 }
