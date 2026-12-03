@@ -41,36 +41,36 @@ fn count_squares(field: Field) -> i32 {
             if !element {
                 continue;
             }
-            let adj = x + 1;
-            let next_x = row[adj..].iter().position(|&x| x);
 
-            match next_x {
-                Some(next_x) => {
-                    let next_x = next_x + adj;
-                    println!("x {}, y {}, next_x {}", x, y, next_x);
-                    let distance = next_x - x;
-
-                    println!("field.len() {} y {} distance {}", field.len(), y, distance);
-                    if field.len() <= y + distance {
-                        println!("continue");
-                        continue;
-                    }
-
-                    let bl = field[y + distance][x];
-                    let br = field[y + distance][x + distance];
-                    let tr = field[y][x + distance];
-
-                    println!("{} {} {}", bl, br, tr);
-                    if bl & br & tr {
-                        counter += 1;
-                    }
+            for next_x in (x + 1)..field.len() {
+                let has_square = identify_square(x, y, next_x, &field);
+                if has_square {
+                    counter += 1;
                 }
-                None => continue,
             }
         }
     }
 
     counter
+}
+
+fn identify_square(x: usize, y: usize, next_x: usize, field: &Field) -> bool {
+    println!("x {}, y {}, next_x {}", x, y, next_x);
+    let distance = next_x - x;
+
+    println!("field.len() {} y {} distance {}", field.len(), y, distance);
+    if field.len() <= y + distance {
+        println!("continue");
+        return false;
+    }
+
+    let bl = field[y + distance][x];
+    let br = field[y + distance][x + distance];
+    let tr = field[y][x + distance];
+
+    println!("{} {} {}", bl, br, tr);
+
+    bl & br & tr
 }
 
 fn print_field(field: &Field) {
