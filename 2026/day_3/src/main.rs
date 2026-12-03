@@ -136,16 +136,7 @@ fn identify_rotated_square(
 }
 
 fn field_contains_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
-    let contains = coordinate.x >= 0
-        && coordinate.y >= 0
-        && field.len() > coordinate.y
-        && field[0].len() > coordinate.x;
-
-    if !contains {
-        println!("OUT OF coordinate {}", coordinate.string());
-    }
-
-    return contains;
+    field.len() > coordinate.y && field[0].len() > coordinate.x
 }
 
 fn field_value_at_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
