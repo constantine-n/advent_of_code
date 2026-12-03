@@ -10,7 +10,7 @@ fn main() {
     print_field(&field);
     let count = count_squares(field);
 
-    println!("{}", count);
+    println!("result {}", count);
 }
 
 fn read_field(string: String) -> Field {
@@ -50,8 +50,9 @@ fn count_squares(field: Field) -> i32 {
                     println!("x {}, y {}, next_x {}", x, y, next_x);
                     let distance = next_x - x;
 
-                    println!("distance {}", distance);
-                    if field[y].len() < y + distance {
+                    println!("field.len() {} y {} distance {}", field.len(), y, distance);
+                    if field.len() <= y + distance {
+                        println!("continue");
                         continue;
                     }
 
