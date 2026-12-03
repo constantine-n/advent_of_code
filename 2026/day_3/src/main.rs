@@ -1,6 +1,11 @@
 use std::io::{self, Read};
 type Field = Vec<Vec<bool>>;
 
+struct Coordinate {
+    x: usize,
+    y: usize,
+}
+
 fn main() {
     let mut input = String::new();
 
@@ -8,7 +13,7 @@ fn main() {
 
     let field = read_field(input);
     print_field(&field);
-    let count = count_squares(field);
+    let count = count_squares(field, true);
 
     println!("result {}", count);
 }
@@ -33,7 +38,7 @@ fn read_field(string: String) -> Field {
     lines
 }
 
-fn count_squares(field: Field) -> i32 {
+fn count_squares(field: Field, include_rotated: bool) -> i32 {
     let mut counter = 0;
 
     for (y, row) in field.iter().enumerate() {
@@ -43,9 +48,25 @@ fn count_squares(field: Field) -> i32 {
             }
 
             for next_x in (x + 1)..field.len() {
-                let has_square = identify_square(x, y, next_x, &field);
-                if has_square {
-                    counter += 1;
+                if field[y][next_x] {
+                    let has_square = identify_square(x, y, next_x, &field);
+                    if has_square {
+                        counter += 1;
+                    }
+                }
+
+                if !include_rotated {
+                    continue;
+                }
+
+                for next_y in (y + 1)..field.len() {
+                    if !field[next_y][next_x] {
+                        continue;
+                    }
+                    let has_square = identify_rotated_square(x, y, next_x, next_y, &field);
+                    if has_square {
+                        counter += 1;
+                    }
                 }
             }
         }
@@ -71,6 +92,64 @@ fn identify_square(x: usize, y: usize, next_x: usize, field: &Field) -> bool {
     println!("{} {} {}", bl, br, tr);
 
     bl & br & tr
+}
+
+fn identify_rotated_square(
+    x: usize,
+    y: usize,
+    next_x: usize,
+    next_y: usize,
+    field: &Field,
+) -> bool {
+    println!("x {}, y {}, next_x {} next_y {}", x, y, next_x, next_y);
+    let distance = next_x - x;
+
+    println!("field.len() {} y {} distance {}", field.len(), y, distance);
+    if field.len() <= y + distance {
+        println!("continue");
+        return false;
+    }
+
+    let dx = next_x - x;
+    let dy = next_y - y;
+
+    let tr_c = Coordinate {
+        x: next_x,
+        y: next_y,
+    };
+
+    if x < dx || x < dy {
+        return false;
+    }
+
+    let br_c = Coordinate {
+        x: x - dx,
+        y: next_y + dx,
+    };
+
+    let bl_c = Coordinate {
+        x: x - dy,
+        y: y + dx,
+    };
+
+    let bl = field_contains_coordinate(field, bl_c);
+    let br = field_contains_coordinate(field, br_c);
+    let tr = field_contains_coordinate(field, tr_c);
+
+    println!("{} {} {}", bl, br, tr);
+
+    bl & br & tr
+}
+
+fn field_contains_coordinate(field: &Field, coordinate: Coordinate) -> bool {
+    coordinate.x > 0
+        && coordinate.y > 0
+        && field.len() > coordinate.y
+        && field[0].len() > coordinate.x
+}
+
+fn field_value_at_coordinate(field: &Field, coordinate: Coordinate) -> bool {
+    field[coordinate.x][coordinate.y]
 }
 
 fn print_field(field: &Field) {
