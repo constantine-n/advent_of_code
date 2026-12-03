@@ -4,7 +4,10 @@ use std::io::{self, Read};
 fn main() {
     let mut input = String::new();
 
-    io::stdin().read_to_string(&mut input);
+    match io::stdin().read_to_string(&mut input) {
+        Ok(_) => (),
+        Err(error) => panic!("Error reading input {}", error),
+    }
 
     let numbers: Vec<i32> = match input
         .split_whitespace()
@@ -22,7 +25,7 @@ fn main() {
 
     let mut pairs: Vec<(&i32, &i32)> = counted_numbers.iter().collect();
 
-    pairs.sort_by(|a, b| b.1.cmp(&a.1));
+    pairs.sort_by(|a, b| b.1.cmp(a.1));
 
     let winers: Vec<&i32> = pairs.iter().rev().take(3).map(|a| a.0).collect();
 
@@ -34,7 +37,7 @@ fn count(numbers: &Vec<i32>) -> HashMap<i32, i32> {
     let mut counted_numbers: HashMap<i32, i32> = HashMap::new();
 
     for number in numbers {
-        match counted_numbers.get(&number) {
+        match counted_numbers.get(number) {
             Some(&count) => counted_numbers.insert(*number, count + 1),
             _ => counted_numbers.insert(*number, 1),
         };
