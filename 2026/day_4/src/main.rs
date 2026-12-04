@@ -2,7 +2,7 @@ use std::{collections::HashSet, hash::Hash, iter};
 static ILLEGIBLE_COLOR: char = '?';
 
 fn main() {
-    let expected: Vec<char> = "o??v???y".chars().collect();
+    let expected: Vec<char> = "???????".chars().collect();
 
     let pattern: Vec<char> = generate_pattern(&expected);
     let produced = apply_instructions(&pattern, expected.len());
@@ -59,6 +59,11 @@ fn validate_instructions(produced: &[char], expected: &[char]) -> bool {
 }
 
 fn generate_pattern(expected: &[char]) -> Vec<char> {
+    match expected.iter().find(|e| **e != ILLEGIBLE_COLOR) {
+        None => return "r".chars().collect(),
+        _ => print!("go ahead"),
+    }
+
     for pattern_length in 1..expected.len() {
         let pattern = generate_pattern_of_length(expected, pattern_length);
 
