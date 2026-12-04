@@ -7,15 +7,7 @@ fn main() {
 
     _ = io::stdin().read_to_string(&mut input);
 
-    let lines = read_input(&input);
-
-    let result: usize = lines.iter().fold(0, |acc, line| {
-        let pattern_length = generate_pattern(line).len();
-
-        acc + pattern_length
-    });
-
-    println!("result {}", result);
+    first_part(&input);
 }
 
 // edge cases:
@@ -28,6 +20,18 @@ fn read_input(input: &str) -> Vec<Vec<char>> {
         .split_whitespace()
         .map(|row| row.chars().collect())
         .collect()
+}
+
+fn first_part(input: &str) {
+    let lines = read_input(&input);
+
+    let result: usize = lines.iter().fold(0, |acc, line| {
+        let pattern_length = generate_pattern(line).len();
+
+        acc + pattern_length
+    });
+
+    println!("result {}", result);
 }
 
 fn apply_instructions(instructions: &[char], length: usize) -> Vec<char> {
