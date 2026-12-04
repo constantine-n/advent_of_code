@@ -3,31 +3,19 @@ static ILLEGIBLE_COLOR: char = '?';
 
 fn main() {
     let expected: Vec<char> = "o??v???y".chars().collect();
-    // let available = available_chars(&expected);
-    let available: Vec<char> = "01".chars().collect();
-    let iterator = PatternsIterator {
-        current: 0,
-        available_chars: available,
-        length: 2,
-    };
 
-    println!("max_value {}", iterator.max_value());
-
-    for e in iterator {
-        println!("{}", chars_to_string(&e));
-    }
-
-    // let pattern: Vec<char> = "ovyvo".chars().collect();
     let pattern: Vec<char> = generate_pattern(&expected);
     let produced = apply_instructions(&pattern, expected.len());
 
     let is_valid = validate_instructions(&produced, &expected);
 
     println!(
-        "expected {}, produced {}, is_valid {}",
+        "expected {}, produced {}, pattern {}, is_valid {} len {}",
         chars_to_string(&expected),
         chars_to_string(&produced),
-        is_valid
+        chars_to_string(&pattern),
+        is_valid,
+        pattern.len(),
     );
 }
 
@@ -88,14 +76,17 @@ fn generate_pattern(expected: &[char]) -> Vec<char> {
 
 fn generate_pattern_of_length(expected: &[char], pattern_length: usize) -> Option<Vec<char>> {
     let available = available_chars(expected);
-    let mut curr: Vec<char> = (0..pattern_length).map(|_| expected[0]).collect();
 
-    for i in 0..pattern_length {
-        for j in i..pattern_length {
-            let produced = apply_instructions(&curr, expected.len());
-            if validate_instructions(&produced, expected) {
-                return Some(curr);
-            }
+    let iterator = PatternsIterator {
+        current: 0,
+        available_chars: available,
+        length: pattern_length,
+    };
+
+    for pattern in iterator {
+        let produced = apply_instructions(&pattern, expected.len());
+        if validate_instructions(&produced, expected) {
+            return Some(pattern);
         }
     }
 
