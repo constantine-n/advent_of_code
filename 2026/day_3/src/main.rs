@@ -144,11 +144,11 @@ fn field_value_at_coordinate(field: &Field, coordinate: &Coordinate) -> bool {
 }
 
 fn print_field(field: &Field) {
-    for (y, row) in field.iter().enumerate() {
-        for (x, element) in row.iter().enumerate() {
+    for row in field {
+        for element in row {
             let printable = if *element { 'X' } else { '0' };
             print!("{}", printable);
         }
-        println!("");
+        println!();
     }
 }
