@@ -1,28 +1,34 @@
-use std::{collections::HashSet, hash::Hash, iter};
+use std::collections::HashSet;
+use std::io::{self, Read};
 static ILLEGIBLE_COLOR: char = '?';
 
 fn main() {
-    let expected: Vec<char> = "???????".chars().collect();
+    let mut input = String::new();
 
-    let pattern: Vec<char> = generate_pattern(&expected);
-    let produced = apply_instructions(&pattern, expected.len());
+    _ = io::stdin().read_to_string(&mut input);
 
-    let is_valid = validate_instructions(&produced, &expected);
+    let lines = read_input(&input);
 
-    println!(
-        "expected {}, produced {}, pattern {}, is_valid {} len {}",
-        chars_to_string(&expected),
-        chars_to_string(&produced),
-        chars_to_string(&pattern),
-        is_valid,
-        pattern.len(),
-    );
+    let result: usize = lines.iter().fold(0, |acc, line| {
+        let pattern_length = generate_pattern(line).len();
+
+        acc + pattern_length
+    });
+
+    println!("result {}", result);
 }
 
 // edge cases:
 // only one color - just this color
 // no ? - just repeat what we have
 // only ? - any color
+
+fn read_input(input: &str) -> Vec<Vec<char>> {
+    input
+        .split_whitespace()
+        .map(|row| row.chars().collect())
+        .collect()
+}
 
 fn apply_instructions(instructions: &[char], length: usize) -> Vec<char> {
     if instructions.is_empty() {
@@ -61,7 +67,7 @@ fn validate_instructions(produced: &[char], expected: &[char]) -> bool {
 fn generate_pattern(expected: &[char]) -> Vec<char> {
     match expected.iter().find(|e| **e != ILLEGIBLE_COLOR) {
         None => return "r".chars().collect(),
-        _ => print!("go ahead"),
+        _ => (),
     }
 
     for pattern_length in 1..expected.len() {
