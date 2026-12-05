@@ -15,12 +15,12 @@ pub enum Operation {
 impl fmt::Display for Operation {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let string = match self {
-            Add(val) => format!("add {val}"),
-            Mul(val) => format!("mul {val}"),
-            Div(val) => format!("div {val}"),
-            Rep(from, to) => format!("rep {from}->{to}"),
-            Oct => String::from("oct"),
-            Bksp => String::from("bksp"),
+            Add(val) => format!("[{val}]"),
+            Mul(val) => format!("[*{val}]"),
+            Div(val) => format!("[\\{val}]"),
+            Rep(from, to) => format!("[{from}->{to}]"),
+            Oct => String::from("[oct]"),
+            Bksp => String::from("[bksp]"),
         };
 
         write!(f, "{}", string)

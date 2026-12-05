@@ -46,8 +46,8 @@ impl CombinationsGenerator {
         let current = self.current.clone();
 
         for (i, e) in current.iter().enumerate() {
-            if *e >= self.available_ops.len() {
-                if *e > current.len() - 1 {
+            if *e >= self.available_ops.len() - 1 {
+                if i >= current.len() - 1 {
                     // overflow, set to max
                     self.current = self.max_value();
                     self.done = true;
@@ -56,6 +56,17 @@ impl CombinationsGenerator {
                     self.current[i] = 0;
                     self.current[i + 1] += 1;
                 }
+            }
+        }
+
+        self.check_current();
+    }
+
+    fn check_current(&self) {
+        let max = self.available_ops.len() - 1;
+        for (i, e) in self.current.iter().enumerate() {
+            if *e > max {
+                panic!("element {e} at {i} is larger than {max}")
             }
         }
     }
