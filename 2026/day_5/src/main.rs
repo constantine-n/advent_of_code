@@ -1,4 +1,5 @@
 use std::io::{self, Read};
+mod combinations_generator;
 mod operation;
 mod parser;
 
@@ -13,7 +14,13 @@ fn main() {
 
     println!("{}", operations.len());
 
-    for operation in operations {
-        println!("{}", operation);
+    let generator = combinations_generator::CombinationsGenerator::new(3, operations);
+
+    for operations in generator {
+        let string = operations
+            .iter()
+            .fold(String::new(), |acc, x| acc + &x.to_string());
+
+        println!("{}", string);
     }
 }

@@ -2,6 +2,7 @@ use std::fmt::{self, format, write};
 
 use crate::operation::Operation::*;
 
+#[derive(Clone, Copy)]
 pub enum Operation {
     Add(i32),
     Mul(i32),
