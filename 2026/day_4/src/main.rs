@@ -27,10 +27,13 @@ fn read_one_line_input(input: &str) -> Vec<char> {
 fn find_pattern(line: &[char]) -> Vec<char> {
     let first_char_position = line.into_iter().position(|c| *c != ILLEGIBLE_COLOR);
 
+    println!("line {}", chars_to_string(line));
+
     match first_char_position {
         Some(first_char_position) => {
-            for i in first_char_position..line.len() {
+            for i in (first_char_position + 1)..line.len() {
                 let pattern = &line[0..i];
+                println!("pattern {}", chars_to_string(pattern));
                 if is_applicable(line, pattern) {
                     return pattern.iter().map(|e| *e).collect();
                 }
@@ -45,6 +48,7 @@ fn find_pattern(line: &[char]) -> Vec<char> {
 fn is_applicable(line: &[char], pattern: &[char]) -> bool {
     let mut working: Vec<char> = pattern.iter().map(|e| *e).collect();
     for i in 0..line.len() {
+        println!("working {}", chars_to_string(&working));
         let pattern_index = i % pattern.len();
 
         if line[i] == ILLEGIBLE_COLOR {
@@ -59,9 +63,11 @@ fn is_applicable(line: &[char], pattern: &[char]) -> bool {
         if working[pattern_index] == line[i] {
             continue;
         }
+
+        return false;
     }
 
-    false
+    true
 }
 
 fn chars_to_string(chars: &[char]) -> String {
