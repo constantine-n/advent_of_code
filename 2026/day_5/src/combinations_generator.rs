@@ -45,8 +45,9 @@ impl CombinationsGenerator {
         self.current[0] += 1;
         let current = self.current.clone();
 
-        for (i, e) in current.iter().enumerate() {
-            if *e >= self.available_ops.len() - 1 {
+        for (i, _) in current.iter().enumerate() {
+            let e = self.current[i];
+            if e >= self.available_ops.len() {
                 if i >= current.len() - 1 {
                     // overflow, set to max
                     self.current = self.max_value();
