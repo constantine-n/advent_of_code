@@ -7,7 +7,13 @@ fn main() {
 
     _ = io::stdin().read_to_string(&mut input);
 
+    println!("Length: {}", input);
+
     let operations = parser::parse(&input);
 
-    print!("{}", operations.len());
+    println!("{}", operations.len());
+
+    for operation in operations {
+        println!("{}", operation);
+    }
 }
