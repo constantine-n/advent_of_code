@@ -1,4 +1,6 @@
 use std::io::{self, Read};
+
+use crate::operation::Operation;
 mod combinations_generator;
 mod operation;
 mod parser;
@@ -14,12 +16,15 @@ fn main() {
 
     println!("{}", operations.len());
 
-    let generator = combinations_generator::CombinationsGenerator::new(3, operations);
+    let generators: Vec<Vec<Operation>> = (1..=3)
+        .map(|l| combinations_generator::CombinationsGenerator::new(l, &operations))
+        .flat_map(|e| e)
+        .collect();
 
-    for operations in generator {
+    for operations in generators {
         let string = operations
             .iter()
-            .fold(String::new(), |acc, x| acc + &x.to_string());
+            .fold(String::new(), |acc, x| acc + " " + &x.to_string());
 
         println!("{}", string);
     }

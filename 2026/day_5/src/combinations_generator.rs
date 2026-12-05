@@ -28,10 +28,10 @@ impl Iterator for CombinationsGenerator {
 }
 
 impl CombinationsGenerator {
-    pub fn new(length: usize, available_ops: Vec<Operation>) -> Self {
+    pub fn new(length: usize, available_ops: &Vec<Operation>) -> Self {
         Self {
             current: (0..length).map(|_| 0).collect(),
-            available_ops,
+            available_ops: available_ops.clone(),
             done: false,
         }
     }
@@ -46,8 +46,8 @@ impl CombinationsGenerator {
         let current = self.current.clone();
 
         for (i, e) in current.iter().enumerate() {
-            if *e >= self.available_ops.len() - 1 {
-                if i == current.len() - 1 {
+            if *e >= self.available_ops.len() {
+                if *e > current.len() - 1 {
                     // overflow, set to max
                     self.current = self.max_value();
                     self.done = true;

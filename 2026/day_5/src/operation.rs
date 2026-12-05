@@ -18,7 +18,7 @@ impl fmt::Display for Operation {
             Add(val) => format!("add {val}"),
             Mul(val) => format!("mul {val}"),
             Div(val) => format!("div {val}"),
-            Rep(from, to) => format!("rep from {from} to {to}"),
+            Rep(from, to) => format!("rep {from}->{to}"),
             Oct => String::from("oct"),
             Bksp => String::from("bksp"),
         };
