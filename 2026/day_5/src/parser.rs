@@ -1,6 +1,6 @@
 use crate::operation::{Operation, Operation::*};
 
-pub fn parse(input: &String) -> Vec<Operation> {
+pub fn parse(input: &str) -> Vec<Operation> {
     input
         .split_whitespace()
         .map(|s| &s[1..s.len() - 1])
