@@ -4,6 +4,7 @@ use std::fmt::{self, format, write};
 use crate::operation::Operation::*;
 
 static TEN: i32 = 10;
+static EIGHT: i32 = 8;
 
 #[derive(Clone, Copy)]
 pub enum Operation {
@@ -37,7 +38,8 @@ impl Operation {
             Mul(v) => base * v,
             Div(v) => base / v,
             Rep(from, to) => self.rep(base, *from, *to),
-            _ => 0,
+            Oct => self.oct(base),
+            Bksp => self.bksp(base),
         }
     }
 
@@ -46,10 +48,33 @@ impl Operation {
             .iter()
             .map(|n| if *n == from { to } else { *n })
             .enumerate()
-            .fold(0, |acc, (i, n)| acc + n * ten.pow(i as u32))
+            .fold(0, |acc, (i, n)| acc + n * TEN.pow(i as u32))
     }
 
-    fn oct(&self, base: i32) {}
+    fn oct(&self, base: i32) -> i32 {
+        if base < EIGHT {
+            return base;
+        }
+        self.get_numbers(base)
+            .iter()
+            .enumerate()
+            .fold(0, |acc, (i, e)| acc + EIGHT.pow(i as u32) * e)
+    }
+
+    fn bksp(&self, base: i32) -> i32 {
+        if base < TEN {
+            return base;
+        }
+
+        let mut numbers = self.get_numbers(base);
+
+        numbers.remove(numbers.len() - 1);
+
+        numbers
+            .iter()
+            .enumerate()
+            .fold(0, |acc, (i, e)| acc + EIGHT.pow(i as u32) * e)
+    }
 
     fn get_numbers(&self, base: i32) -> Vec<i32> {
         let mut counter = 0;
