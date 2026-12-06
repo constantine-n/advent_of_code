@@ -23,9 +23,12 @@ pub fn parse(str: &str) -> Graph {
 
     let paths = build_side_paths(&sort_res, &graph);
 
-    let mut field_with_sides: Field = field_from_side_paths(&paths);
-    fill_in_field(&mut field_with_sides, &graph, &paths);
+    let mut field: Field = field_from_side_paths(&paths);
+    fill_in_field(&mut field, &graph, &paths);
 
+    let middle = find_middle_node(&field);
+
+    println!("middle {middle}");
     graph
 }
 
@@ -42,6 +45,11 @@ fn parse_graph(str: &str) -> Graph {
     }
 
     graph
+}
+
+fn find_middle_node(field: &Field) -> u32 {
+    let middle = field[0].len() / 2;
+    field[middle][middle]
 }
 
 fn fill_in_field(field: &mut Field, graph: &Graph, side_paths: &Vec<SidePath>) {
