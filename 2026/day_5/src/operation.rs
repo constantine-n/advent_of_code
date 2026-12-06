@@ -42,7 +42,7 @@ impl Operation {
             .fold(String::new(), |acc, op| acc + &op.to_string())
     }
 
-    fn apply(&self, base: i32) -> i32 {
+    pub fn apply(&self, base: i32) -> i32 {
         match self {
             Add(v) => Self::add(base, v),
             Mul(v) => base * v,

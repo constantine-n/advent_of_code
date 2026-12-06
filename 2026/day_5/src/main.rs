@@ -19,6 +19,10 @@ fn main() {
     let operations = parser::parse(&input);
 
     println!("{}", operations.len());
+
+    let result = combinations_sums_calculator::calculate(operations);
+
+    print!("result {result}");
 }
 
 fn part_1(operations: &Vec<Operation>) {
