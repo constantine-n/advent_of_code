@@ -70,19 +70,19 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
     if let Some(corner) = corner {
         let mut current_node = corner;
         remaining_corners.remove(corner);
-        print_num_vec(
-            "remaining_corners",
-            &remaining_corners.iter().map(|e| *e).collect(),
-        );
+
         let mut current_path = vec![*corner];
         print_num_vec("current_path", &current_path);
         while !remaining_corners.is_empty() {
             let connections = graph.get(current_node).unwrap();
-
+            print_num_vec(
+                "remaining_corners",
+                &remaining_corners.iter().map(|e| *e).collect(),
+            );
             // Handle next corner
             let next_corner = connections
                 .iter()
-                .find(|e| graph.get(e).unwrap().len() == 2 && !remaining_corners.contains(e));
+                .find(|e| graph.get(e).unwrap().len() == 2 && remaining_corners.contains(e));
 
             if let Some(next_corner) = next_corner {
                 current_path.push(*next_corner);
