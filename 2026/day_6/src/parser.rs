@@ -19,7 +19,9 @@ pub fn parse(str: &str) -> Graph {
         sort_res.in_field.len()
     );
 
-    return graph;
+    build_side_paths(&sort_res, &graph);
+
+    graph
 }
 
 fn parse_graph(str: &str) -> Graph {
@@ -55,6 +57,61 @@ fn sort_graph(graph: &Graph) -> SortRes {
         corners,
         sides,
         in_field,
+    }
+}
+
+fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
+    let mut side_paths: Vec<Vec<u32>> = Vec::new();
+
+    let corner = sort_res.corners.iter().next();
+
+    let mut remaining_corners = sort_res.corners.clone();
+
+    if let Some(corner) = corner {
+        let mut current_node = corner;
+        remaining_corners.remove(corner);
+        let mut current_path = vec![*corner];
+        while !remaining_corners.is_empty() {
+            let connections = graph.get(current_node).unwrap();
+
+            // Handle next corner
+            let next_corner = connections
+                .iter()
+                .find(|e| graph.get(e).unwrap().len() == 2);
+
+            if let Some(next_corner) = next_corner {
+                current_path.push(*next_corner);
+                remaining_corners.remove(next_corner);
+                current_node = next_corner;
+                side_paths.push(current_path);
+                current_path = Vec::new();
+                continue;
+            }
+
+            // Handle next side node
+
+            let next_side = connections.iter().find(|n| {
+                let is_side_node = graph.get(*n).unwrap().len() == 3;
+
+                if !is_side_node {
+                    return false;
+                }
+
+                let was_before_in_paths = side_paths.iter().flat_map(|e| e).any(|e| &e == n);
+                let was_before_in_current_path = current_path.iter().any(|e| &e == n);
+
+                !was_before_in_paths && !was_before_in_current_path
+            });
+
+            if let Some(next_side) = next_side {
+                current_node = next_side;
+                current_path.push(*next_side);
+            } else {
+                panic!("no where to go");
+            }
+        }
+    } else {
+        panic!("No corners");
     }
 }
 
