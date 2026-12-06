@@ -36,6 +36,9 @@ pub fn parse(str: &str) -> Graph {
     flip_field_vertically(&mut field);
     print_field(&field);
 
+    flip_field_horizontally(&mut field);
+    print_field(&field);
+
     graph
 }
 
@@ -277,6 +280,20 @@ fn flip_field_vertically(field: &mut Field) {
 
             field[y][x] = bot_node;
             field[rev_y][x] = top_node;
+        }
+    }
+}
+
+fn flip_field_horizontally(field: &mut Field) {
+    let len = field.len();
+    for x in 0..len / 2 {
+        for y in 0..len {
+            let rev_x = len - x - 1;
+            let left_node = field[y][x];
+            let right_node = field[y][rev_x];
+
+            field[y][rev_x] = left_node;
+            field[y][x] = right_node;
         }
     }
 }
