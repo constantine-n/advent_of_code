@@ -24,14 +24,6 @@ fn main() {
         .flat_map(|e| e)
         .collect();
 
-    for operations in &combinations {
-        let string = operations
-            .iter()
-            .fold(String::new(), |acc, x| acc + " " + &x.to_string());
-
-        println!("{}", string);
-    }
-
     let numbers_map: HashMap<i32, Vec<Operation>> =
         combinations
             .iter()
@@ -56,5 +48,15 @@ fn main() {
 
     for number in numbers {
         println!("{} {}", number.0, Operation::operations_to_string(number.1));
+    }
+}
+
+fn print_combinations(combinations: &Vec<Vec<Operation>>) {
+    for operations in combinations {
+        let string = operations
+            .iter()
+            .fold(String::new(), |acc, x| acc + " " + &x.to_string());
+
+        println!("{}", string);
     }
 }
