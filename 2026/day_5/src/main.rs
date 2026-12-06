@@ -5,6 +5,7 @@ use std::{
 
 use crate::operation::Operation;
 mod combinations_generator;
+mod combinations_sums_calculator;
 mod operation;
 mod parser;
 
