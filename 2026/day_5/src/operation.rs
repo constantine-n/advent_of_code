@@ -44,16 +44,16 @@ impl Operation {
 
     fn apply(&self, base: i32) -> i32 {
         match self {
-            Add(v) => self.add(base, v),
+            Add(v) => Self::add(base, v),
             Mul(v) => base * v,
             Div(v) => base / v,
-            Rep(from, to) => self.rep(base, *from, *to),
-            Oct => self.oct(base),
-            Bksp => self.bksp(base),
+            Rep(from, to) => Self::rep(base, *from, *to),
+            Oct => Self::oct(base),
+            Bksp => Self::bksp(base),
         }
     }
 
-    fn add(&self, base: i32, v: &i32) -> i32 {
+    fn add(base: i32, v: &i32) -> i32 {
         if base == 0 {
             return *v;
         }
@@ -61,36 +61,32 @@ impl Operation {
         base * TEN + v
     }
 
-    fn rep(&self, base: i32, from: i32, to: i32) -> i32 {
-        self.get_numbers(base)
+    fn rep(base: i32, from: i32, to: i32) -> i32 {
+        Self::get_numbers(base)
             .iter()
             .map(|n| if *n == from { to } else { *n })
             .enumerate()
             .fold(0, |acc, (i, n)| acc + n * TEN.pow(i as u32))
     }
 
-    fn oct(&self, base: i32) -> i32 {
+    fn oct(base: i32) -> i32 {
         let string = format!("{base:o}");
 
         string.parse().unwrap()
     }
 
-    fn bksp(&self, base: i32) -> i32 {
+    fn bksp(base: i32) -> i32 {
         if base < TEN {
             return base;
         }
 
-        let mut numbers = self.get_numbers(base);
-
-        numbers.remove(numbers.len() - 1);
-
-        numbers
+        Self::get_numbers(base)[1..]
             .iter()
             .enumerate()
-            .fold(0, |acc, (i, e)| acc + EIGHT.pow(i as u32) * e)
+            .fold(0, |acc, (i, e)| acc + TEN.pow(i as u32) * e)
     }
 
-    fn get_numbers(&self, base: i32) -> Vec<i32> {
+    fn get_numbers(base: i32) -> Vec<i32> {
         let mut counter = 0;
         let mut numbers: Vec<i32> = Vec::new();
 
@@ -118,11 +114,33 @@ mod operation_tests {
     }
 
     #[test]
-    fn test_oct() {
-        let op = Operation::Oct;
+    fn test_8() {
+        let ops = [Operation::Add(9), Mul(9), Oct, Bksp];
+        let result = Operation::calculate(&Vec::from(ops));
 
-        let res = op.oct(123);
+        assert_eq!(result, 8);
+    }
+
+    #[test]
+    fn test_oct() {
+        let res = Operation::oct(123);
 
         assert_eq!(res, 173);
+    }
+
+    #[test]
+    fn test_bksp() {
+        let res = Operation::bksp(81);
+
+        assert_eq!(res, 8);
+    }
+
+    #[test]
+    fn test_get_numbers() {
+        let res = Operation::get_numbers(123);
+
+        let expected = Vec::from([3, 2, 1]);
+
+        assert_eq!(res, expected);
     }
 }
