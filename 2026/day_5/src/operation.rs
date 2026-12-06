@@ -44,13 +44,21 @@ impl Operation {
 
     fn apply(&self, base: i32) -> i32 {
         match self {
-            Add(v) => base + v,
+            Add(v) => self.add(base, v),
             Mul(v) => base * v,
             Div(v) => base / v,
             Rep(from, to) => self.rep(base, *from, *to),
             Oct => self.oct(base),
             Bksp => self.bksp(base),
         }
+    }
+
+    fn add(&self, base: i32, v: &i32) -> i32 {
+        if base == 0 {
+            return *v;
+        }
+
+        base * TEN + v
     }
 
     fn rep(&self, base: i32, from: i32, to: i32) -> i32 {
