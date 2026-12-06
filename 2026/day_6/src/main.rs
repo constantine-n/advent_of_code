@@ -1,5 +1,25 @@
-use std::io::{self, Read};
+use std::{
+    collections::HashSet,
+    io::{self, Read},
+};
+
+mod parser;
 
 fn main() {
-    println!("Hello, world!");
+    let mut input = String::new();
+
+    _ = io::stdin().read_to_string(&mut input);
+
+    let parsed = parser::parse(&input);
+
+    let mut parsed_vec: Vec<(u8, HashSet<u8>)> =
+        parsed.iter().map(|e| (*e.0, e.1.clone())).collect();
+
+    parsed_vec.sort_by(|a, b| a.1.len().cmp(&b.1.len()));
+
+    println!("{}", parsed.len());
+
+    for elem in parsed_vec {
+        println!("{} {}", elem.0, elem.1.len());
+    }
 }
