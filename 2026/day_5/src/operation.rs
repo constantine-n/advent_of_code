@@ -103,10 +103,12 @@ impl Operation {
 
 #[cfg(test)]
 mod operation_tests {
+    use std::ops::Mul;
+
     use super::*;
 
     #[test]
-    fn test_5() {
+    fn test_res_5() {
         let ops = [Operation::Add(9), Oct, Div(2)];
         let result = Operation::calculate(&Vec::from(ops));
 
@@ -114,8 +116,8 @@ mod operation_tests {
     }
 
     #[test]
-    fn test_8() {
-        let ops = [Operation::Add(9), Mul(9), Oct, Bksp];
+    fn test_res_8() {
+        let ops = [Operation::Add(9), Mul(9), Bksp];
         let result = Operation::calculate(&Vec::from(ops));
 
         assert_eq!(result, 8);
@@ -126,6 +128,15 @@ mod operation_tests {
         let res = Operation::oct(123);
 
         assert_eq!(res, 173);
+    }
+
+    #[test]
+    fn test_res_81() {
+        let ops = [Operation::Add(9), Mul(9)];
+
+        let res = Operation::calculate(&Vec::from(ops));
+
+        assert_eq!(res, 81);
     }
 
     #[test]
