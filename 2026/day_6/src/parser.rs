@@ -2,6 +2,8 @@ use core::num;
 use std::collections::{HashMap, HashSet};
 
 pub type Graph = HashMap<u32, HashSet<u32>>;
+type Field = Vec<Vec<u32>>;
+type SidePath = Vec<u32>;
 
 struct SortRes {
     corners: HashSet<u32>,
@@ -19,8 +21,9 @@ pub fn parse(str: &str) -> Graph {
         sort_res.in_field.len()
     );
 
-    build_side_paths(&sort_res, &graph);
+    let paths = build_side_paths(&sort_res, &graph);
 
+    field_from_side_paths(&paths);
     graph
 }
 
@@ -37,6 +40,38 @@ fn parse_graph(str: &str) -> Graph {
     }
 
     graph
+}
+
+fn field_from_side_paths(side_paths: &Vec<SidePath>) -> Field {
+    let len = side_paths[0].len();
+
+    let field: Field = (0..len).map(|_| (0..len).map(|_| 0).collect()).collect();
+
+    print_field(&field);
+    Vec::new()
+}
+
+fn print_field(field: &Field) {
+    let mut max = *field.iter().flat_map(|e| e).max().unwrap();
+
+    println!("max {max}");
+
+    let mut width = 1;
+
+    while max > 0 {
+        max /= 10;
+        if max > 0 {
+            width += 1;
+        }
+    }
+
+    for row in field {
+        let mut acc = String::new();
+        for e in row {
+            acc += &format!("{:─^width$}, ", e, width = width);
+        }
+        println!("{acc}");
+    }
 }
 
 fn sort_graph(graph: &Graph) -> SortRes {
@@ -60,8 +95,8 @@ fn sort_graph(graph: &Graph) -> SortRes {
     }
 }
 
-fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
-    let mut side_paths: Vec<Vec<u32>> = Vec::new();
+fn build_side_paths(sort_res: &SortRes, graph: &Graph) -> Vec<SidePath> {
+    let mut side_paths: Vec<SidePath> = Vec::new();
 
     let corner = sort_res.corners.iter().next();
 
@@ -124,9 +159,11 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
         panic!("No corners");
     }
 
-    for path in side_paths {
+    for path in &side_paths {
         println!("{}", path.len());
     }
+
+    side_paths
 }
 
 fn append_graph(graph: &mut HashMap<u32, HashSet<u32>>, from: u32, to: u32) {
