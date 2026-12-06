@@ -23,7 +23,7 @@ pub fn parse(str: &str) -> Graph {
 
     let paths = build_side_paths(&sort_res, &graph);
 
-    field_from_side_paths(&paths);
+    let field_with_sides: Field = field_from_side_paths(&paths);
     graph
 }
 
