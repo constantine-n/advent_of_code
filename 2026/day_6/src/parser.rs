@@ -1,5 +1,8 @@
 use core::num;
-use std::collections::{HashMap, HashSet};
+use std::{
+    collections::{HashMap, HashSet},
+    mem::swap,
+};
 
 pub type Graph = HashMap<u32, HashSet<u32>>;
 type Field = Vec<Vec<u32>>;
@@ -29,6 +32,10 @@ pub fn parse(str: &str) -> Graph {
     let middle = find_middle_node(&field);
 
     println!("middle {middle}");
+
+    flip_field_vertically(&mut field);
+    print_field(&field);
+
     graph
 }
 
@@ -258,4 +265,18 @@ fn parse_line(line: &str) -> (u32, Vec<u32>) {
     let conected: Vec<u32> = parts[1].split(',').map(|c| c.parse().unwrap()).collect();
 
     (number, conected)
+}
+
+fn flip_field_vertically(field: &mut Field) {
+    let len = field.len();
+    for x in 0..len {
+        for y in 0..len / 2 {
+            let rev_y = len - y - 1;
+            let top_node = field[y][x];
+            let bot_node = field[rev_y][x];
+
+            field[y][x] = bot_node;
+            field[rev_y][x] = top_node;
+        }
+    }
 }
