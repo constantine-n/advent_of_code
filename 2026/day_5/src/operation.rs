@@ -87,12 +87,12 @@ impl Operation {
     }
 
     fn get_numbers(base: i32) -> Vec<i32> {
-        let mut counter = 0;
+        let mut counter = base;
         let mut numbers: Vec<i32> = Vec::new();
 
-        while TEN.pow(counter) < base {
-            counter += 1;
-            let new_number = base % TEN.pow(counter);
+        while counter > 0 {
+            let new_number = counter % TEN;
+            counter /= TEN;
 
             numbers.push(new_number);
         }
