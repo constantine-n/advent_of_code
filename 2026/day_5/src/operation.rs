@@ -103,8 +103,6 @@ impl Operation {
 
 #[cfg(test)]
 mod operation_tests {
-    use std::ops::Mul;
-
     use super::*;
 
     #[test]
