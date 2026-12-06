@@ -68,11 +68,12 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
     let mut remaining_corners = sort_res.corners.clone();
 
     if let Some(corner) = corner {
+        let initial_corner = corner.clone();
         let mut current_node = corner;
         remaining_corners.remove(corner);
 
         let mut current_path = vec![*corner];
-        while !remaining_corners.is_empty() {
+        while !remaining_corners.is_empty() || side_paths.len() < 4 {
             let connections = graph.get(current_node).unwrap();
             // Handle next corner
             let next_corner = connections
@@ -109,11 +110,22 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
                 current_node = next_side;
                 current_path.push(*next_side);
             } else {
-                panic!("no where to go");
+                let is_last_path = side_paths.len() == 3;
+                if is_last_path {
+                    let mut path = current_path.clone();
+                    path.push(initial_corner);
+                    side_paths.push(path);
+                } else {
+                    panic!("no where to go");
+                }
             }
         }
     } else {
         panic!("No corners");
+    }
+
+    for path in side_paths {
+        println!("{}", path.len());
     }
 }
 
