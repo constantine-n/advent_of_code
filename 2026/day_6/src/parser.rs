@@ -23,7 +23,9 @@ pub fn parse(str: &str) -> Graph {
 
     let paths = build_side_paths(&sort_res, &graph);
 
-    let field_with_sides: Field = field_from_side_paths(&paths);
+    let mut field_with_sides: Field = field_from_side_paths(&paths);
+    fill_in_field(&mut field_with_sides, &graph);
+
     graph
 }
 
@@ -40,6 +42,17 @@ fn parse_graph(str: &str) -> Graph {
     }
 
     graph
+}
+
+fn fill_in_field(field: &mut Field, graph: &Graph) {
+    let len = field[0].len();
+
+    for x in 1..len - 1 {
+        for y in 1..len - 1 {
+            field[y][x] = 67;
+        }
+    }
+    print_field(field);
 }
 
 fn field_from_side_paths(side_paths: &Vec<SidePath>) -> Field {
