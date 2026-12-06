@@ -1,4 +1,7 @@
-use std::io::{self, Read};
+use std::{
+    collections::{HashMap, HashSet},
+    io::{self, Read},
+};
 
 use crate::operation::Operation;
 mod combinations_generator;
@@ -16,16 +19,42 @@ fn main() {
 
     println!("{}", operations.len());
 
-    let generators: Vec<Vec<Operation>> = (1..=3)
+    let combinations: Vec<Vec<Operation>> = (1..=3)
         .map(|l| combinations_generator::CombinationsGenerator::new(l, &operations))
         .flat_map(|e| e)
         .collect();
 
-    for operations in generators {
+    for operations in &combinations {
         let string = operations
             .iter()
             .fold(String::new(), |acc, x| acc + " " + &x.to_string());
 
         println!("{}", string);
+    }
+
+    let numbers_map: HashMap<i32, Vec<Operation>> =
+        combinations
+            .iter()
+            .fold(HashMap::new(), |mut acc, operations| {
+                let result = Operation::calculate(operations);
+
+                if !acc.contains_key(&result) {
+                    acc.insert(result, operations.clone());
+                }
+
+                acc
+            });
+
+    let mut numbers: Vec<(&i32, &Vec<Operation>)> =
+        numbers_map.iter().fold(Vec::new(), |mut acc, pair| {
+            acc.push(pair);
+
+            acc
+        });
+
+    numbers.sort_by(|(value_a, _), (value_b, _)| value_a.cmp(value_b));
+
+    for number in numbers {
+        println!("{} {}", number.0, Operation::operations_to_string(number.1));
     }
 }

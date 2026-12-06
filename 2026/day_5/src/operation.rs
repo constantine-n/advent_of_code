@@ -21,7 +21,7 @@ impl fmt::Display for Operation {
         let string = match self {
             Add(val) => format!("[{val}]"),
             Mul(val) => format!("[*{val}]"),
-            Div(val) => format!("[\\{val}]"),
+            Div(val) => format!("[/{val}]"),
             Rep(from, to) => format!("[{from}->{to}]"),
             Oct => String::from("[oct]"),
             Bksp => String::from("[bksp]"),
@@ -32,6 +32,16 @@ impl fmt::Display for Operation {
 }
 
 impl Operation {
+    pub fn calculate(operations: &Vec<Operation>) -> i32 {
+        operations.iter().fold(0, |acc, op| op.apply(acc))
+    }
+
+    pub fn operations_to_string(operations: &Vec<Operation>) -> String {
+        operations
+            .iter()
+            .fold(String::new(), |acc, op| acc + &op.to_string())
+    }
+
     fn apply(&self, base: i32) -> i32 {
         match self {
             Add(v) => base + v,
@@ -88,5 +98,27 @@ impl Operation {
         }
 
         numbers
+    }
+}
+
+#[cfg(test)]
+mod operation_tests {
+    use super::*;
+
+    #[test]
+    fn test_5() {
+        let ops = [Operation::Add(9), Oct, Div(2)];
+        let result = Operation::calculate(&Vec::from(ops));
+
+        assert_eq!(result, 5);
+    }
+
+    #[test]
+    fn test_oct() {
+        let op = Operation::Oct;
+
+        let res = op.oct(123);
+
+        assert_eq!(res, 173);
     }
 }
