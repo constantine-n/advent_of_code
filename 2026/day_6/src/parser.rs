@@ -70,20 +70,29 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
     if let Some(corner) = corner {
         let mut current_node = corner;
         remaining_corners.remove(corner);
+        print_num_vec(
+            "remaining_corners",
+            &remaining_corners.iter().map(|e| *e).collect(),
+        );
         let mut current_path = vec![*corner];
+        print_num_vec("current_path", &current_path);
         while !remaining_corners.is_empty() {
             let connections = graph.get(current_node).unwrap();
 
             // Handle next corner
             let next_corner = connections
                 .iter()
-                .find(|e| graph.get(e).unwrap().len() == 2);
+                .find(|e| graph.get(e).unwrap().len() == 2 && !remaining_corners.contains(e));
 
             if let Some(next_corner) = next_corner {
                 current_path.push(*next_corner);
                 println!("push next_corner {next_corner}");
-                print_num_vec(&current_path);
+                print_num_vec("push", &current_path);
                 remaining_corners.remove(next_corner);
+                print_num_vec(
+                    "remaining_corners",
+                    &remaining_corners.iter().map(|e| *e).collect(),
+                );
                 current_node = next_corner;
                 side_paths.push(current_path);
                 current_path = Vec::new();
@@ -112,8 +121,8 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
             if let Some(next_side) = next_side {
                 current_node = next_side;
                 current_path.push(*next_side);
-                println!("push {next_side}");
-                print_num_vec(&current_path);
+                println!("next_side {next_side}");
+                print_num_vec("push", &current_path);
             } else {
                 panic!("no where to go");
             }
@@ -134,7 +143,7 @@ fn append_graph(graph: &mut HashMap<u32, HashSet<u32>>, from: u32, to: u32) {
     graph.insert(from, set);
 }
 
-fn print_num_vec(vec: &Vec<u32>) {
+fn print_num_vec(title: &str, vec: &Vec<u32>) {
     let str = vec.iter().fold(String::new(), |acc, e| {
         if acc.is_empty() {
             format!("{e}")
@@ -142,7 +151,7 @@ fn print_num_vec(vec: &Vec<u32>) {
             format!("{acc}, {e}")
         }
     });
-    println!("{str}");
+    println!("{title} {str}");
 }
 
 fn parse_line(line: &str) -> (u32, Vec<u32>) {
