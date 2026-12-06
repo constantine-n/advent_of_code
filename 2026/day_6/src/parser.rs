@@ -14,6 +14,11 @@ struct SortRes {
     in_field: HashSet<u32>,
 }
 
+struct Coord {
+    x: usize,
+    y: usize,
+}
+
 pub fn parse(str: &str) -> Graph {
     let graph = parse_graph(str);
     let sort_res = sort_graph(&graph);
@@ -33,6 +38,7 @@ pub fn parse(str: &str) -> Graph {
 
     println!("middle {middle}");
 
+    match_coords(&field);
     graph
 }
 
@@ -49,6 +55,37 @@ fn parse_graph(str: &str) -> Graph {
     }
 
     graph
+}
+
+fn match_coords(field: &Field) -> bool {
+    let coords = Vec::from([
+        Coord { x: 47, y: 30 },
+        Coord { x: 29, y: 59 },
+        Coord { x: 56, y: 35 },
+    ]);
+
+    let flat = field.iter().flat_map(|e| e).map(|e| *e).find(|e| *e == 1);
+
+    if flat == None {
+        println!("LALKA");
+    } else {
+        println!("HELLO");
+    }
+
+    return false;
+    let mut result = true;
+    for (i, coord) in coords.iter().enumerate() {
+        let id = i + 1;
+
+        if field[coord.y][coord.x] == id as u32 {
+            println!("id {id} matches");
+        } else {
+            println!("id {id} doesn't match");
+            result = false;
+        }
+    }
+
+    result
 }
 
 fn find_middle_node(field: &Field) -> u32 {
