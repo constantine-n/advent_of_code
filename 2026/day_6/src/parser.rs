@@ -72,7 +72,6 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
         remaining_corners.remove(corner);
 
         let mut current_path = vec![*corner];
-        print_num_vec("current_path", &current_path);
         while !remaining_corners.is_empty() {
             let connections = graph.get(current_node).unwrap();
             print_num_vec(
