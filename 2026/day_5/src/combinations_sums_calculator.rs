@@ -16,13 +16,20 @@ pub fn calculate(available_ops: Vec<Operation>) -> i32 {
 
         match next {
             Some(next) => {
+                println!("next {next}");
                 let current = calculate_number(*next, &available_ops);
 
-                let new_available = calculated_numbers.difference(&current);
+                println_i32_set("current", &current);
+
+                let new_available = current.difference(&calculated_numbers);
 
                 available_numbers.extend(new_available);
+                // println_i32_set("extend", &available_numbers);
+
                 available_numbers.remove(next);
                 calculated_numbers.insert(*next);
+
+                // println!("available {}", available_numbers.len());
             }
             None => break,
         }
@@ -49,6 +56,15 @@ fn is_legit(number: i32) -> bool {
     number < 10_000 && number > 0
 }
 
+fn println_i32_set(title: &str, set: &HashSet<i32>) {
+    let string = set
+        .iter()
+        .fold(String::new(), |acc, n| format!("{acc}, {n}"));
+
+    println!("{title} {} {string}", set.len());
+}
+
+#[cfg(test)]
 mod calculator_tests {
     use super::*;
     use Operation::*;
