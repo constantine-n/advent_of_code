@@ -7,6 +7,8 @@ use std::{
     mem::swap,
 };
 
+use crate::parser::MatchResult::{HorizontalMismatch, VerticalMismatch};
+
 pub type Graph = HashMap<u32, HashSet<u32>>;
 type Field = Vec<Vec<u32>>;
 type SidePath = Vec<u32>;
@@ -24,7 +26,7 @@ struct Coord {
 }
 
 enum MatchResult {
-    Ok,
+    Match,
     VerticalMismatch,
     HorizontalMismatch,
 }
@@ -54,8 +56,21 @@ pub fn parse(str: &str) -> Graph {
 
     println!("middle {middle}");
 
-    match_coords(&field);
+    loop {
+        let res = match_coords(&field);
 
+        match res {
+            VerticalMismatch => {
+                println!("VerticalMismatch");
+                flip_field_vertically(&mut field);
+            }
+            HorizontalMismatch => {
+                println!("HorizontalMismatch");
+                flip_field_horizontally(&mut field);
+            }
+            MatchResult::Match => break,
+        }
+    }
     for coord in get_real_coords(&field) {
         println!("coord {coord}");
     }
@@ -87,7 +102,7 @@ fn target_coords() -> Vec<Coord> {
 
 fn match_coords(field: &Field) -> MatchResult {
     let target_coords = target_coords();
-    let real_coords = get_real_coords(&field);
+    let real_coords = get_real_coords(field);
 
     for i in 0..target_coords.len() {
         for j in i + 1..target_coords.len() {
@@ -96,10 +111,17 @@ fn match_coords(field: &Field) -> MatchResult {
 
             let target_b = target_coords[j];
             let real_b = real_coords[j];
+
+            if (target_a.y > target_b.y) != (real_a.y > real_b.y) {
+                return VerticalMismatch;
+            }
+            if (target_a.x > target_b.x) != (real_a.x > real_b.x) {
+                return HorizontalMismatch;
+            }
         }
     }
 
-    MatchResult::Ok
+    MatchResult::Match
 }
 
 fn get_real_coords(field: &Field) -> Vec<Coord> {
