@@ -74,10 +74,6 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
         let mut current_path = vec![*corner];
         while !remaining_corners.is_empty() {
             let connections = graph.get(current_node).unwrap();
-            print_num_vec(
-                "remaining_corners",
-                &remaining_corners.iter().map(|e| *e).collect(),
-            );
             // Handle next corner
             let next_corner = connections
                 .iter()
@@ -86,12 +82,7 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
             if let Some(next_corner) = next_corner {
                 current_path.push(*next_corner);
                 println!("push next_corner {next_corner}");
-                print_num_vec("push", &current_path);
                 remaining_corners.remove(next_corner);
-                print_num_vec(
-                    "remaining_corners",
-                    &remaining_corners.iter().map(|e| *e).collect(),
-                );
                 current_node = next_corner;
                 side_paths.push(current_path);
                 current_path = Vec::new();
@@ -111,17 +102,12 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
                 let was_before_in_paths = side_paths.iter().flat_map(|e| e).any(|e| &e == n);
                 let was_before_in_current_path = current_path.iter().any(|e| &e == n);
 
-                if was_before_in_current_path || was_before_in_paths {
-                    println!("{n} was {was_before_in_current_path} {was_before_in_paths}");
-                }
                 !was_before_in_paths && !was_before_in_current_path
             });
 
             if let Some(next_side) = next_side {
                 current_node = next_side;
                 current_path.push(*next_side);
-                println!("next_side {next_side}");
-                print_num_vec("push", &current_path);
             } else {
                 panic!("no where to go");
             }
