@@ -17,9 +17,16 @@ struct SortRes {
     in_field: HashSet<u32>,
 }
 
+#[derive(Copy, Clone)]
 struct Coord {
     x: usize,
     y: usize,
+}
+
+enum MatchResult {
+    Ok,
+    VerticalMismatch,
+    HorizontalMismatch,
 }
 
 impl fmt::Display for Coord {
@@ -78,31 +85,21 @@ fn target_coords() -> Vec<Coord> {
     ])
 }
 
-fn match_coords(field: &Field) -> bool {
-    let coords = target_coords();
+fn match_coords(field: &Field) -> MatchResult {
+    let target_coords = target_coords();
+    let real_coords = get_real_coords(&field);
 
-    let flat = field.iter().flat_map(|e| e).map(|e| *e).find(|e| *e == 1);
+    for i in 0..target_coords.len() {
+        for j in i + 1..target_coords.len() {
+            let target_a = target_coords[i];
+            let real_a = real_coords[i];
 
-    if flat == None {
-        println!("LALKA");
-    } else {
-        println!("HELLO");
-    }
-
-    return false;
-    let mut result = true;
-    for (i, coord) in coords.iter().enumerate() {
-        let id = i + 1;
-
-        if field[coord.y][coord.x] == id as u32 {
-            println!("id {id} matches");
-        } else {
-            println!("id {id} doesn't match");
-            result = false;
+            let target_b = target_coords[j];
+            let real_b = real_coords[j];
         }
     }
 
-    result
+    MatchResult::Ok
 }
 
 fn get_real_coords(field: &Field) -> Vec<Coord> {
