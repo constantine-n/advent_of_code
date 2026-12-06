@@ -65,8 +65,7 @@ fn field_from_side_paths(side_paths: &Vec<SidePath>) -> Field {
         field[0][x] = *node;
     }
 
-    print_field(&field);
-    Vec::new()
+    field
 }
 
 fn print_field(field: &Field) {
