@@ -46,9 +46,13 @@ fn main() {
 
     numbers.sort_by(|(value_a, _), (value_b, _)| value_a.cmp(value_b));
 
-    for number in numbers {
+    for number in &numbers {
         println!("{} {}", number.0, Operation::operations_to_string(number.1));
     }
+
+    let result = numbers.iter().fold(0, |acc, (val, op)| acc + **val);
+
+    println!("Result {result}");
 }
 
 fn print_combinations(combinations: &Vec<Vec<Operation>>) {
