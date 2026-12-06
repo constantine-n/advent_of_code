@@ -24,7 +24,7 @@ pub fn parse(str: &str) -> Graph {
     let paths = build_side_paths(&sort_res, &graph);
 
     let mut field_with_sides: Field = field_from_side_paths(&paths);
-    fill_in_field(&mut field_with_sides, &graph);
+    fill_in_field(&mut field_with_sides, &graph, &paths);
 
     graph
 }
@@ -44,12 +44,34 @@ fn parse_graph(str: &str) -> Graph {
     graph
 }
 
-fn fill_in_field(field: &mut Field, graph: &Graph) {
+fn fill_in_field(field: &mut Field, graph: &Graph, side_paths: &Vec<SidePath>) {
     let len = field[0].len();
+
+    let mut placed_nodes: HashSet<u32> =
+        side_paths
+            .iter()
+            .flat_map(|e| e)
+            .fold(HashSet::new(), |mut acc, e| {
+                _ = acc.insert(*e);
+                acc
+            });
 
     for x in 1..len - 1 {
         for y in 1..len - 1 {
-            field[y][x] = 67;
+            let node_top = field[y - 1][x];
+            let node_left = field[y][x - 1];
+            let top_connections = graph[&node_top].clone();
+            let left_connections = graph[&node_left].clone();
+
+            let inter: Vec<_> = top_connections
+                .intersection(&left_connections)
+                .filter(|e| !placed_nodes.contains(e))
+                .collect();
+
+            assert_eq!(inter.len(), 1);
+            let value = inter[0];
+            field[y][x] = *value;
+            placed_nodes.insert(*value);
         }
     }
     print_field(field);
