@@ -19,7 +19,7 @@ fn main() {
 
     println!("{}", operations.len());
 
-    let combinations: Vec<Vec<Operation>> = (1..=1)
+    let combinations: Vec<Vec<Operation>> = (1..=3)
         .map(|l| combinations_generator::CombinationsGenerator::new(l, &operations))
         .flat_map(|e| e)
         .collect();
