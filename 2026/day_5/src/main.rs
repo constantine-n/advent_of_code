@@ -18,9 +18,11 @@ fn main() {
     let operations = parser::parse(&input);
 
     println!("{}", operations.len());
+}
 
+fn part_1(operations: &Vec<Operation>) {
     let combinations: Vec<Vec<Operation>> = (1..=3)
-        .map(|l| combinations_generator::CombinationsGenerator::new(l, &operations))
+        .map(|l| combinations_generator::CombinationsGenerator::new(l, operations))
         .flat_map(|e| e)
         .collect();
 
