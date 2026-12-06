@@ -81,10 +81,13 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
 
             if let Some(next_corner) = next_corner {
                 current_path.push(*next_corner);
+                println!("push next_corner {next_corner}");
+                print_num_vec(&current_path);
                 remaining_corners.remove(next_corner);
                 current_node = next_corner;
                 side_paths.push(current_path);
                 current_path = Vec::new();
+                current_path.push(*next_corner);
                 continue;
             }
 
@@ -100,12 +103,17 @@ fn build_side_paths(sort_res: &SortRes, graph: &Graph) {
                 let was_before_in_paths = side_paths.iter().flat_map(|e| e).any(|e| &e == n);
                 let was_before_in_current_path = current_path.iter().any(|e| &e == n);
 
+                if was_before_in_current_path || was_before_in_paths {
+                    println!("{n} was {was_before_in_current_path} {was_before_in_paths}");
+                }
                 !was_before_in_paths && !was_before_in_current_path
             });
 
             if let Some(next_side) = next_side {
                 current_node = next_side;
                 current_path.push(*next_side);
+                println!("push {next_side}");
+                print_num_vec(&current_path);
             } else {
                 panic!("no where to go");
             }
@@ -124,6 +132,17 @@ fn append_graph(graph: &mut HashMap<u32, HashSet<u32>>, from: u32, to: u32) {
     }
     set.insert(to);
     graph.insert(from, set);
+}
+
+fn print_num_vec(vec: &Vec<u32>) {
+    let str = vec.iter().fold(String::new(), |acc, e| {
+        if acc.is_empty() {
+            format!("{e}")
+        } else {
+            format!("{acc}, {e}")
+        }
+    });
+    println!("{str}");
 }
 
 fn parse_line(line: &str) -> (u32, Vec<u32>) {
