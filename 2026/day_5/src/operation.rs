@@ -62,13 +62,9 @@ impl Operation {
     }
 
     fn oct(&self, base: i32) -> i32 {
-        if base < EIGHT {
-            return base;
-        }
-        self.get_numbers(base)
-            .iter()
-            .enumerate()
-            .fold(0, |acc, (i, e)| acc + EIGHT.pow(i as u32) * e)
+        let string = format!("{base:o}");
+
+        string.parse().unwrap()
     }
 
     fn bksp(&self, base: i32) -> i32 {
