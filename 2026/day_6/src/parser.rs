@@ -44,8 +44,26 @@ fn parse_graph(str: &str) -> Graph {
 
 fn field_from_side_paths(side_paths: &Vec<SidePath>) -> Field {
     let len = side_paths[0].len();
+    let max_y = len - 1;
+    let max_x = max_y;
 
-    let field: Field = (0..len).map(|_| (0..len).map(|_| 0).collect()).collect();
+    let mut field: Field = (0..len).map(|_| (0..len).map(|_| 0).collect()).collect();
+
+    for (y, node) in side_paths[0].iter().enumerate() {
+        field[y][0] = *node;
+    }
+
+    for (x, node) in side_paths[1].iter().enumerate() {
+        field[max_y][x] = *node;
+    }
+
+    for (y, node) in side_paths[2].iter().rev().enumerate() {
+        field[y][max_x] = *node;
+    }
+
+    for (x, node) in side_paths[3].iter().rev().enumerate() {
+        field[0][x] = *node;
+    }
 
     print_field(&field);
     Vec::new()
