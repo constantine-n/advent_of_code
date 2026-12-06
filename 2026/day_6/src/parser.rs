@@ -33,12 +33,6 @@ pub fn parse(str: &str) -> Graph {
 
     println!("middle {middle}");
 
-    flip_field_vertically(&mut field);
-    print_field(&field);
-
-    flip_field_horizontally(&mut field);
-    print_field(&field);
-
     graph
 }
 
@@ -92,7 +86,6 @@ fn fill_in_field(field: &mut Field, graph: &Graph, side_paths: &Vec<SidePath>) {
             placed_nodes.insert(*value);
         }
     }
-    print_field(field);
 }
 
 fn field_from_side_paths(side_paths: &Vec<SidePath>) -> Field {
