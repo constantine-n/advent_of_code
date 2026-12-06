@@ -12,7 +12,7 @@ fn main() {
 
     let parsed = parser::parse(&input);
 
-    let mut parsed_vec: Vec<(u8, HashSet<u8>)> =
+    let mut parsed_vec: Vec<(u32, HashSet<u32>)> =
         parsed.iter().map(|e| (*e.0, e.1.clone())).collect();
 
     parsed_vec.sort_by(|a, b| a.1.len().cmp(&b.1.len()));
