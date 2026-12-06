@@ -1,6 +1,9 @@
 use core::num;
 use std::{
+    arch::x86_64::CpuidResult,
     collections::{HashMap, HashSet},
+    ffi::os_str::Display,
+    fmt,
     mem::swap,
 };
 
@@ -17,6 +20,12 @@ struct SortRes {
 struct Coord {
     x: usize,
     y: usize,
+}
+
+impl fmt::Display for Coord {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
 }
 
 pub fn parse(str: &str) -> Graph {
@@ -39,6 +48,10 @@ pub fn parse(str: &str) -> Graph {
     println!("middle {middle}");
 
     match_coords(&field);
+
+    for coord in get_real_coords(&field) {
+        println!("coord {coord}");
+    }
     graph
 }
 
@@ -57,12 +70,16 @@ fn parse_graph(str: &str) -> Graph {
     graph
 }
 
-fn match_coords(field: &Field) -> bool {
-    let coords = Vec::from([
+fn target_coords() -> Vec<Coord> {
+    Vec::from([
         Coord { x: 47, y: 30 },
         Coord { x: 29, y: 59 },
         Coord { x: 56, y: 35 },
-    ]);
+    ])
+}
+
+fn match_coords(field: &Field) -> bool {
+    let coords = target_coords();
 
     let flat = field.iter().flat_map(|e| e).map(|e| *e).find(|e| *e == 1);
 
@@ -86,6 +103,29 @@ fn match_coords(field: &Field) -> bool {
     }
 
     result
+}
+
+fn get_real_coords(field: &Field) -> Vec<Coord> {
+    let mut to_find: HashSet<u32> = HashSet::from([1, 2, 3]);
+    let mut result: Vec<Coord> = (0..3).map(|e| Coord { x: 0, y: 0 }).collect();
+
+    let len = field.len();
+
+    for x in 0..len {
+        for y in 0..len {
+            let current = field[y][x];
+            if to_find.contains(&current) {
+                to_find.remove(&current);
+                result[current as usize - 1] = Coord { x, y };
+
+                if to_find.is_empty() {
+                    return result;
+                }
+            }
+        }
+    }
+
+    panic!("no id");
 }
 
 fn find_middle_node(field: &Field) -> u32 {
