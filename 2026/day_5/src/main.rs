@@ -19,10 +19,15 @@ fn main() {
 
     println!("{}", operations.len());
 
-    let combinations: Vec<Vec<Operation>> = (1..=3)
+    let combinations: Vec<Vec<Operation>> = (1..=1)
         .map(|l| combinations_generator::CombinationsGenerator::new(l, &operations))
         .flat_map(|e| e)
         .collect();
+
+    let combinatinos_number = combinations.iter().len();
+
+    println!("combinations {combinatinos_number}");
+    print_combinations(&combinations);
 
     let numbers_map: HashMap<i32, Vec<Operation>> =
         combinations

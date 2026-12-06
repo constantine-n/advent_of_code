@@ -87,6 +87,10 @@ impl Operation {
     }
 
     fn get_numbers(base: i32) -> Vec<i32> {
+        if base == 0 {
+            return Vec::from([0]);
+        }
+
         let mut counter = base;
         let mut numbers: Vec<i32> = Vec::new();
 
@@ -151,5 +155,26 @@ mod operation_tests {
         let expected = Vec::from([3, 2, 1]);
 
         assert_eq!(res, expected);
+    }
+
+    #[test]
+    fn test_get_numbers_zero() {
+        let res = Operation::get_numbers(0);
+
+        assert_eq!(res, vec![0]);
+    }
+
+    #[test]
+    fn test_rep_0_5() {
+        let result = Operation::rep(1020450, 0, 5);
+
+        assert_eq!(result, 1525455);
+    }
+
+    #[test]
+    fn test_rep_0_5_from_zero() {
+        let result = Operation::rep(0, 0, 5);
+
+        assert_eq!(result, 5);
     }
 }
