@@ -39,11 +39,7 @@ impl Solver {
 
         self.find_missing("X".to_string());
 
-        println!("SOLVED");
-
-        for (sol, _) in &self.solved {
-            println!("{sol}");
-        }
+        println!("SOLVED {}", self.solved.len());
     }
 
     fn solve_instruction(&self, instruction: &Instruction) -> Option<Coord> {
