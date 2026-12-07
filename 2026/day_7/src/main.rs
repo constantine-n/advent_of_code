@@ -12,7 +12,7 @@ fn main() {
     let instructions = parser::parse(&input);
     println!("parsed {}", instructions.len());
 
-    let solver = solver::Solver::new(instructions);
+    let mut solver = solver::Solver::new(instructions);
 
     solver.solve();
 }

@@ -20,12 +20,13 @@ impl Solver {
         }
     }
 
-    pub fn solve(&self) {
+    pub fn solve(&mut self) {
         let mut solved = 0;
         let mut unsolved = 0;
 
         for (el, ins) in &self.instructions {
-            if self.solve_instruction(ins).is_none() {
+            if let Some(res) = self.solve_instruction(ins) {
+                self.solved.insert(ins.element.clone(), res);
                 unsolved += 1;
             } else {
                 solved += 1;
@@ -54,10 +55,6 @@ impl Solver {
                 }
             }
         }
-    }
-
-    fn find_instruction_of_element(&self, element: &str) -> Option<&Instruction> {
-        self.instructions.get(element)
     }
 
     fn solve_element(&self, element: &Element) -> Option<&Coord> {
