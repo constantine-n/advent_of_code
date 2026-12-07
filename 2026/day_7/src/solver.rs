@@ -56,6 +56,7 @@ impl Solver {
                     None
                 }
             }
+            Condition::Opposite { opposite, center } => None,
         }
     }
 

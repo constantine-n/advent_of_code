@@ -32,6 +32,7 @@ pub fn parse(str: &str) -> Vec<Instruction> {
                 ]
             }
             Condition::Between { first, second } => vec![ins],
+            Condition::Opposite { opposite, center } => vec![],
         })
         .collect()
 }
@@ -105,4 +106,8 @@ fn parse_between_instr(line: &str) -> Instruction {
     } else {
         panic!("Couldn't capture 'between' from {line}");
     }
+}
+
+fn build_reversed_between(el: Element, first: Element, second: Element) -> Vec<Instruction> {
+    vec![]
 }
