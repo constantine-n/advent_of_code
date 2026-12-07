@@ -30,11 +30,11 @@ fn parse_at_instr(line: &str) -> Instruction {
     let captures = AT_REGEX.captures(line);
 
     if let Some(captures) = captures
-        && captures.len() == 3
+        && captures.len() == 4
     {
-        let element: Element = String::from(&captures[0]);
-        let x: i32 = captures[1].parse().unwrap();
-        let y: i32 = captures[2].parse().unwrap();
+        let element: Element = String::from(&captures[1]);
+        let x: i32 = captures[2].parse().unwrap();
+        let y: i32 = captures[3].parse().unwrap();
 
         Instruction {
             element,
@@ -49,12 +49,12 @@ fn parse_from_instr(line: &str) -> Instruction {
     let captures = FROM_REGEX.captures(line);
 
     if let Some(captures) = captures
-        && captures.len() == 4
+        && captures.len() == 5
     {
-        let element: Element = String::from(&captures[0]);
-        let dx: i32 = captures[1].parse().unwrap();
-        let dy: i32 = captures[2].parse().unwrap();
-        let target_element: Element = String::from(&captures[0]);
+        let element: Element = String::from(&captures[1]);
+        let dx: i32 = captures[2].parse().unwrap();
+        let dy: i32 = captures[3].parse().unwrap();
+        let target_element: Element = String::from(&captures[4]);
 
         Instruction {
             element,
@@ -73,11 +73,11 @@ fn parse_between_instr(line: &str) -> Instruction {
     let captures = BETWEEN_REGEX.captures(line);
 
     if let Some(captures) = captures
-        && captures.len() == 3
+        && captures.len() == 4
     {
-        let element: Element = String::from(&captures[0]);
-        let first: Element = String::from(&captures[1]);
-        let second: Element = String::from(&captures[2]);
+        let element: Element = String::from(&captures[1]);
+        let first: Element = String::from(&captures[2]);
+        let second: Element = String::from(&captures[3]);
 
         Instruction {
             element,
