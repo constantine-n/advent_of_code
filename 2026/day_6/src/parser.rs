@@ -153,8 +153,8 @@ fn get_real_coords(field: &Field) -> Vec<Coord> {
 }
 
 fn get_2026_coordinates(field: &Field) -> Coord {
-    for (x, col) in field.iter().enumerate() {
-        for (y, el) in col.iter().enumerate() {
+    for (y, col) in field.iter().enumerate() {
+        for (x, el) in col.iter().enumerate() {
             if *el == 2026 {
                 return Coord { x, y };
             }
