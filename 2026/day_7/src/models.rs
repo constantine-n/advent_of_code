@@ -15,6 +15,34 @@ pub enum Condition {
     Between { first: Element, second: Element },
 }
 
+pub struct Coord {
+    pub x: i32,
+    pub y: i32,
+}
+
+impl Coord {
+    pub fn middle_with_another(&self, another: Self) -> Self {
+        Self {
+            x: Self::middle(self.x, another.x),
+            y: Self::middle(self.y, another.y),
+        }
+    }
+
+    fn middle(a: i32, b: i32) -> i32 {
+        if a == b {
+            return a;
+        }
+
+        let all = vec![a, b];
+        let max = all.iter().max().unwrap();
+        let min = all.iter().min().unwrap();
+
+        let diff = max - min;
+
+        min + diff
+    }
+}
+
 impl fmt::Display for Instruction {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{} {}", self.element, self.condition)

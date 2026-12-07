@@ -22,8 +22,26 @@ impl Solver {
         println!("{shovel_instruction}");
     }
 
-    fn solve_instruction(&self, instruction: Instruction) -> (i32, i32) {
-        (0, 0)
+    fn solve_instruction(&self, instruction: Instruction) -> Coord {
+        let element = instruction.element;
+
+        match instruction.condition {
+            Condition::At { x, y } => Coord { x, y },
+            Condition::From { element, dx, dy } => {
+                let target = self.solve_element(&element);
+
+                Coord {
+                    x: target.x + dx,
+                    y: target.y + dy,
+                }
+            }
+            Condition::Between { first, second } => {
+                let first_target = self.solve_element(&first);
+                let second_target = self.solve_element(&second);
+
+                first_target.middle_with_another(second_target)
+            }
+        }
     }
 
     fn find_instruction_of_element(&self, element: &str) -> Instruction {
@@ -32,5 +50,11 @@ impl Solver {
         } else {
             panic!("No direct instruction for {element}");
         }
+    }
+
+    fn solve_element(&self, element: &Element) -> Coord {
+        let instruction = self.find_instruction_of_element(element);
+
+        self.solve_instruction(instruction)
     }
 }
