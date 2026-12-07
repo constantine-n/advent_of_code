@@ -31,8 +31,10 @@ pub fn parse(str: &str) -> Vec<Instruction> {
                     },
                 ]
             }
-            Condition::Between { first, second } => vec![ins],
-            Condition::Opposite { opposite, center } => vec![],
+            Condition::Between { first, second } => {
+                build_between_instructions(ins.element, first.clone(), second.clone())
+            }
+            Condition::Opposite { opposite, center } => vec![ins],
         })
         .collect()
 }
@@ -108,6 +110,32 @@ fn parse_between_instr(line: &str) -> Instruction {
     }
 }
 
-fn build_reversed_between(el: Element, first: Element, second: Element) -> Vec<Instruction> {
-    vec![]
+fn build_between_instructions(
+    center: Element,
+    first: Element,
+    second: Element,
+) -> Vec<Instruction> {
+    vec![
+        Instruction {
+            element: center.clone(),
+            condition: Condition::Between {
+                first: first.clone(),
+                second: second.clone(),
+            },
+        },
+        Instruction {
+            element: first.clone(),
+            condition: Condition::Opposite {
+                opposite: second.clone(),
+                center: center.clone(),
+            },
+        },
+        Instruction {
+            element: second,
+            condition: Condition::Opposite {
+                opposite: first,
+                center,
+            },
+        },
+    ]
 }
