@@ -1,3 +1,3 @@
 use crate::models::*;
 
-pub fn solve(instructions: Vec<Instruction>) {}
+pub fn solve(instructions: &Vec<Instruction>) {}
