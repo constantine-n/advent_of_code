@@ -17,7 +17,7 @@ impl Solver {
     }
 
     pub fn solve(&self) {
-        let shovel_instruction = self.find_instruction_of_element("SHOVEL");
+        let shovel_instruction = self.find_instruction_of_element("X");
 
         let solved = self.solve_instruction(&shovel_instruction);
         println!("{shovel_instruction}");
@@ -45,8 +45,8 @@ impl Solver {
     }
 
     fn find_instruction_of_element(&self, element: &str) -> Instruction {
-        if let instruction = self.instructions.get(element) {
-            instruction.unwrap().clone()
+        if let Some(instruction) = self.instructions.get(element) {
+            instruction.clone()
         } else {
             panic!("No direct instruction for {element}");
         }
