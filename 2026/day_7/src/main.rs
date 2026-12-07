@@ -15,5 +15,7 @@ fn main() {
         println!("{instruction}");
     }
 
-    solver::solve(&instructions);
+    let solver = solver::Solver::new(instructions);
+
+    solver.solve();
 }

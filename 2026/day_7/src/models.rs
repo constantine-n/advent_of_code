@@ -2,11 +2,13 @@ use core::fmt;
 
 pub type Element = String;
 
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct Instruction {
     pub element: Element,
     pub condition: Condition,
 }
 
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub enum Condition {
     At { x: i32, y: i32 },
     From { element: Element, dx: i32, dy: i32 },
