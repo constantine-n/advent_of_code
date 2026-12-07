@@ -66,7 +66,7 @@ fn parse_from_instr(line: &str) -> Instruction {
             },
         }
     } else {
-        panic!("Couldn't capture 'at' from {line}");
+        panic!("Couldn't capture 'from' from {line}");
     }
 }
 
@@ -85,6 +85,6 @@ fn parse_between_instr(line: &str) -> Instruction {
             condition: Condition::Between { first, second },
         }
     } else {
-        panic!("Couldn't capture 'at' from {line}");
+        panic!("Couldn't capture 'between' from {line}");
     }
 }
