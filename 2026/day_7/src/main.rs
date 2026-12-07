@@ -11,10 +11,6 @@ fn main() {
 
     let instructions = parser::parse(&input);
 
-    for instruction in &instructions {
-        println!("{instruction}");
-    }
-
     let solver = solver::Solver::new(instructions);
 
     solver.solve();
