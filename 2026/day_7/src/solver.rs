@@ -2,18 +2,12 @@ use crate::models::*;
 use std::collections::HashMap;
 
 pub struct Solver {
-    instructions: HashMap<Element, Instruction>,
+    instructions: Vec<Instruction>,
     solved: HashMap<Element, Coord>,
 }
 
 impl Solver {
     pub fn new(instructions: Vec<Instruction>) -> Self {
-        let instructions: HashMap<Element, Instruction> =
-            instructions.iter().fold(HashMap::new(), |mut acc, e| {
-                acc.insert(e.element.clone(), e.clone());
-                acc
-            });
-
         Solver {
             instructions,
             solved: HashMap::new(),
@@ -26,7 +20,7 @@ impl Solver {
         loop {
             counter += 1;
             println!("Iteration {counter}");
-            for (el, ins) in &self.instructions {
+            for ins in &self.instructions {
                 if let Some(res) = self.solve_instruction(ins) {
                     self.solved.insert(ins.element.clone(), res);
                 }
