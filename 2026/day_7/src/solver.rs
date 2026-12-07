@@ -3,6 +3,7 @@ use std::collections::HashMap;
 
 pub struct Solver {
     instructions: HashMap<Element, Instruction>,
+    solved: HashMap<Element, Coord>,
 }
 
 impl Solver {
@@ -13,49 +14,54 @@ impl Solver {
                 acc
             });
 
-        Solver { instructions }
+        Solver {
+            instructions,
+            solved: HashMap::new(),
+        }
     }
 
     pub fn solve(&self) {
-        let shovel_instruction = self.find_instruction_of_element("X");
+        let mut solved = 0;
+        let mut unsolved = 0;
 
-        let solved = self.solve_instruction(&shovel_instruction);
-        println!("{shovel_instruction}");
-        println!("solved {} {}", solved.x, solved.y);
+        for (el, ins) in &self.instructions {
+            if self.solve_instruction(ins).is_none() {
+                unsolved += 1;
+            } else {
+                solved += 1;
+            }
+        }
+
+        println!("solved {solved} unsolved {unsolved}");
     }
 
-    fn solve_instruction(&self, instruction: &Instruction) -> Coord {
+    fn solve_instruction(&self, instruction: &Instruction) -> Option<Coord> {
         match instruction.condition.clone() {
-            Condition::At { x, y } => Coord { x, y },
+            Condition::At { x, y } => Some(Coord { x, y }),
             Condition::From { element, dx, dy } => {
-                let target = self.solve_element(&element);
-
-                Coord {
+                self.solve_element(&element).map(|target| Coord {
                     x: target.x + dx,
                     y: target.y + dy,
-                }
+                })
             }
             Condition::Between { first, second } => {
-                let first_target = self.solve_element(&first);
-                let second_target = self.solve_element(&second);
-
-                first_target.middle_with_another(second_target)
+                if let Some(first_target) = self.solve_element(&first)
+                    && let Some(second_target) = self.solve_element(&second)
+                {
+                    Some(first_target.middle_with_another(second_target.clone()))
+                } else {
+                    None
+                }
             }
         }
     }
 
-    fn find_instruction_of_element(&self, element: &str) -> Instruction {
-        if let Some(instruction) = self.instructions.get(element) {
-            instruction.clone()
-        } else {
-            panic!("No direct instruction for {element}");
-        }
+    fn find_instruction_of_element(&self, element: &str) -> Option<&Instruction> {
+        self.instructions.get(element)
     }
 
-    fn solve_element(&self, element: &Element) -> Coord {
-        let instruction = self.find_instruction_of_element(element);
-
-        self.solve_instruction(&instruction)
+    fn solve_element(&self, element: &Element) -> Option<&Coord> {
+        self.solved.get(element)
     }
 }
 
@@ -83,7 +89,8 @@ mod tests {
 
         let res = solver.solve_instruction(&ins);
 
-        assert_eq!(res, Coord { x: 10185, y: 13797 });
+        assert!(!res.is_none());
+        assert_eq!(res.unwrap(), Coord { x: 10185, y: 13797 });
     }
 
     fn make_ins_at_coord(element: Element, coord: Coord) -> Instruction {

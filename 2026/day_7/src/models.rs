@@ -22,7 +22,7 @@ pub struct Coord {
 }
 
 impl Coord {
-    pub fn middle_with_another(&self, another: Self) -> Self {
+    pub fn middle_with_another(&self, another: &Self) -> Self {
         Self {
             x: Self::middle(self.x, another.x),
             y: Self::middle(self.y, another.y),
