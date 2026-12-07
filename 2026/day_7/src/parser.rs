@@ -4,8 +4,11 @@ use crate::models::{self, *};
 use regex::Regex;
 
 static AT_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^([A-Z]+) is at ([-0-9]+),([-0-9]+)").unwrap());
-static FROM_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new("^([A-Z]+) is at ([-0-9]+),([-0-9]+)&").unwrap());
+static FROM_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new("^([A-Z]+) is ([\\+\\-0-9]+),([\\+\\-0-9]+) from ([A-Z])$").unwrap()
+});
+static BETWEEN_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^([A-Z]+) is at ([-0-9]+),([-0-9]+)").unwrap());
 
 pub fn parse(str: &str) {
