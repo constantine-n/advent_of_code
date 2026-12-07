@@ -8,6 +8,9 @@ fn main() {
 
     _ = io::stdin().read_to_string(&mut input);
 
-    parser::parse(&input);
-    println!("Hello, world!");
+    let instructions = parser::parse(&input);
+
+    for instruction in instructions {
+        println!("{instruction}");
+    }
 }

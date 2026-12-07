@@ -11,14 +11,11 @@ static FROM_REGEX: LazyLock<Regex> = LazyLock::new(|| {
 static BETWEEN_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$").unwrap());
 
-pub fn parse(str: &str) {
-    let instructions: Vec<Instruction> = str
-        .split('\n')
+pub fn parse(str: &str) -> Vec<Instruction> {
+    str.split('\n')
         .filter(|e| !e.is_empty())
         .map(parse_line)
-        .collect();
-
-    println!("scanned {}", instructions.len());
+        .collect()
 }
 
 fn parse_line(line: &str) -> Instruction {
