@@ -15,6 +15,24 @@ pub fn parse(str: &str) -> Vec<Instruction> {
     str.split('\n')
         .filter(|e| !e.is_empty())
         .map(parse_line)
+        .into_iter()
+        .flat_map(|ins| match &ins.condition {
+            Condition::At { x, y } => vec![ins],
+            Condition::From { element, dx, dy } => {
+                vec![
+                    ins.clone(),
+                    Instruction {
+                        element: element.clone(),
+                        condition: Condition::From {
+                            element: ins.element.clone(),
+                            dx: -dx,
+                            dy: -dy,
+                        },
+                    },
+                ]
+            }
+            Condition::Between { first, second } => vec![ins],
+        })
         .collect()
 }
 

@@ -10,6 +10,7 @@ fn main() {
     _ = io::stdin().read_to_string(&mut input);
 
     let instructions = parser::parse(&input);
+    println!("parsed {}", instructions.len());
 
     let solver = solver::Solver::new(instructions);
 
