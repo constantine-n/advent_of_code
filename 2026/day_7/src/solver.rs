@@ -36,6 +36,14 @@ impl Solver {
 
         let x_solution = self.solved.get("X");
         println!("Is solved {}", !x_solution.is_none());
+
+        self.find_missing("X".to_string());
+
+        println!("SOLVED");
+
+        for (sol, _) in &self.solved {
+            println!("{sol}");
+        }
     }
 
     fn solve_instruction(&self, instruction: &Instruction) -> Option<Coord> {
@@ -73,6 +81,19 @@ impl Solver {
 
     fn solve_element(&self, element: &Element) -> Option<&Coord> {
         self.solved.get(element)
+    }
+
+    fn find_missing(&self, element: Element) {
+        let instruction = self.instructions.iter().find(|e| e.element == element);
+
+        if let Some(ins) = instruction {
+            let depends_on = ins.condition.depends_on();
+            for dep in depends_on {
+                println!("{dep} {}", self.solved.get(&dep).is_none());
+            }
+        } else {
+            panic!("WTF");
+        }
     }
 }
 

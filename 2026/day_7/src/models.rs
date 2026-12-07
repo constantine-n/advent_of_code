@@ -22,6 +22,18 @@ pub struct Coord {
     pub y: i32,
 }
 
+impl Condition {
+    pub fn depends_on(&self) -> Vec<Element> {
+        match &self {
+            Condition::At { x, y } => vec![],
+            Condition::From { element, dx, dy } => vec![element.clone()],
+            Condition::Between { first, second } => vec![first.clone(), second.clone()],
+            Condition::From { element, dx, dy } => vec![element.clone()],
+            Condition::Opposite { opposite, center } => vec![opposite.clone(), center.clone()],
+        }
+    }
+}
+
 impl Coord {
     pub fn middle_with_another(&self, another: &Self) -> Self {
         Self {
