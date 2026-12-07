@@ -99,11 +99,10 @@ fn parse_graph(str: &str) -> Graph {
 
 fn target_coords() -> Vec<Coord> {
     Vec::from([
-          Coord { x: 47, y: 30 },
-          Coord { x: 29, y: 59 },
-          Coord { x: 56, y: 35 },
-      ])
-
+        Coord { x: 47, y: 30 },
+        Coord { x: 29, y: 59 },
+        Coord { x: 56, y: 35 },
+    ])
 }
 
 fn match_coords(field: &Field) -> MatchResult {
