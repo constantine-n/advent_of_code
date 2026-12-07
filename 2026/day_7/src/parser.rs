@@ -5,6 +5,8 @@ use regex::Regex;
 
 static AT_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^([A-Z]+) is at ([-0-9]+),([-0-9]+)").unwrap());
+static FROM_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new("^([A-Z]+) is at ([-0-9]+),([-0-9]+)").unwrap());
 
 pub fn parse(str: &str) {
     let instructions: Vec<Instruction> = str.split('\n').map(parse_line).collect();
@@ -13,12 +15,13 @@ pub fn parse(str: &str) {
 fn parse_line(line: &str) -> Instruction {
     match line {
         line if line.contains("at") => parse_at_instr(line),
+        line if line.contains("from") => parse_from_instr(line),
         _ => panic!("Couldn't parse {line}"),
     }
 }
 
 fn parse_at_instr(line: &str) -> Instruction {
-    let captures = AT_REGEX.captures(str);
+    let captures = AT_REGEX.captures(line);
 
     if let Some(captures) = captures
         && captures.len() == 3
@@ -30,6 +33,30 @@ fn parse_at_instr(line: &str) -> Instruction {
         Instruction {
             element,
             condition: Condition::At { x, y },
+        }
+    } else {
+        panic!("Couldn't capture 'at' from {line}");
+    }
+}
+
+fn parse_from_instr(line: &str) -> Instruction {
+    let captures = FROM_REGEX.captures(line);
+
+    if let Some(captures) = captures
+        && captures.len() == 3
+    {
+        let element: Element = String::from(&captures[0]);
+        let dx: i32 = captures[1].parse().unwrap();
+        let dy: i32 = captures[2].parse().unwrap();
+        let target_element: Element = String::from(&captures[0]);
+
+        Instruction {
+            element,
+            condition: Condition::From {
+                element: target_element,
+                dx,
+                dy,
+            },
         }
     } else {
         panic!("Couldn't capture 'at' from {line}");
