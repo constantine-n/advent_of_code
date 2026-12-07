@@ -19,13 +19,13 @@ impl Solver {
     pub fn solve(&self) {
         let shovel_instruction = self.find_instruction_of_element("SHOVEL");
 
+        let solved = self.solve_instruction(&shovel_instruction);
         println!("{shovel_instruction}");
+        println!("solved {} {}", solved.x, solved.y);
     }
 
-    fn solve_instruction(&self, instruction: Instruction) -> Coord {
-        let element = instruction.element;
-
-        match instruction.condition {
+    fn solve_instruction(&self, instruction: &Instruction) -> Coord {
+        match instruction.condition.clone() {
             Condition::At { x, y } => Coord { x, y },
             Condition::From { element, dx, dy } => {
                 let target = self.solve_element(&element);
@@ -55,6 +55,6 @@ impl Solver {
     fn solve_element(&self, element: &Element) -> Coord {
         let instruction = self.find_instruction_of_element(element);
 
-        self.solve_instruction(instruction)
+        self.solve_instruction(&instruction)
     }
 }
