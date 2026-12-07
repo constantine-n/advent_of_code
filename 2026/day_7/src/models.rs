@@ -30,6 +30,15 @@ impl Coord {
         }
     }
 
+    pub fn opposite_through_center(&self, center: &Self) -> Self {
+        let dx = center.x - self.x;
+        let dy = center.y - self.y;
+        Coord {
+            x: center.x + dx,
+            y: center.y + dy,
+        }
+    }
+
     fn middle(a: i32, b: i32) -> i32 {
         if a == b {
             return a;

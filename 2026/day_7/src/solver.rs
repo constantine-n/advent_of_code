@@ -56,7 +56,15 @@ impl Solver {
                     None
                 }
             }
-            Condition::Opposite { opposite, center } => None,
+            Condition::Opposite { opposite, center } => {
+                if let Some(opposite_coord) = self.solved.get(&opposite)
+                    && let Some(center_coord) = self.solved.get(&center)
+                {
+                    Some(opposite_coord.opposite_through_center(center_coord))
+                } else {
+                    None
+                }
+            }
         }
     }
 
