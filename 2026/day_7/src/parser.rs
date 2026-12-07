@@ -32,6 +32,6 @@ fn parse_at_instr(line: &str) -> Instruction {
             condition: Condition::At { x, y },
         }
     } else {
-        panic!("Couldn't capture 'at' from {str}");
+        panic!("Couldn't capture 'at' from {line}");
     }
 }
