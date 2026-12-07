@@ -21,19 +21,27 @@ impl Solver {
     }
 
     pub fn solve(&mut self) {
-        let mut solved = 0;
-        let mut unsolved = 0;
-
-        for (el, ins) in &self.instructions {
-            if let Some(res) = self.solve_instruction(ins) {
-                self.solved.insert(ins.element.clone(), res);
-                unsolved += 1;
-            } else {
-                solved += 1;
+        let mut counter = 0;
+        let mut solved_before = 0;
+        loop {
+            counter += 1;
+            println!("Iteration {counter}");
+            for (el, ins) in &self.instructions {
+                if let Some(res) = self.solve_instruction(ins) {
+                    self.solved.insert(ins.element.clone(), res);
+                }
             }
+            let solved = self.solved.len();
+            println!("Solved {solved}");
+
+            if solved == solved_before {
+                break;
+            }
+            solved_before = solved;
         }
 
-        println!("solved {solved} unsolved {unsolved}");
+        let x_solution = self.solved.get("X");
+        println!("Is solved {}", !x_solution.is_none());
     }
 
     fn solve_instruction(&self, instruction: &Instruction) -> Option<Coord> {
