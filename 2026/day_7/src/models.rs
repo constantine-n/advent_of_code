@@ -40,7 +40,13 @@ impl Coord {
 
         let diff = max - min;
 
-        min + diff
+        min + diff / 2
+    }
+}
+
+impl fmt::Display for Coord {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
     }
 }
 
