@@ -39,6 +39,9 @@ impl Solver {
     }
 
     fn solve_instruction(&self, instruction: &Instruction) -> Option<Coord> {
+        if let Some(solution) = self.solved.get(&instruction.element) {
+            return Some(*solution);
+        }
         match instruction.condition.clone() {
             Condition::At { x, y } => Some(Coord { x, y }),
             Condition::From { element, dx, dy } => {
@@ -51,7 +54,7 @@ impl Solver {
                 if let Some(first_target) = self.solve_element(&first)
                     && let Some(second_target) = self.solve_element(&second)
                 {
-                    Some(first_target.middle_with_another(second_target.clone()))
+                    Some(first_target.middle_with_another(second_target))
                 } else {
                     None
                 }

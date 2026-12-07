@@ -16,7 +16,7 @@ pub enum Condition {
     Opposite { opposite: Element, center: Element },
 }
 
-#[derive(PartialEq, Debug)]
+#[derive(Clone, Copy, PartialEq, Debug)]
 pub struct Coord {
     pub x: i32,
     pub y: i32,
