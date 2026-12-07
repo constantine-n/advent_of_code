@@ -58,3 +58,41 @@ impl Solver {
         self.solve_instruction(&instruction)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::{
+        models::{Condition, Coord, Element, Instruction},
+        solver::Solver,
+    };
+
+    #[test]
+    fn test_between() {
+        let solver = Solver::new(vec![
+            make_ins_at_coord("F".to_string(), Coord { x: 9960, y: 13817 }),
+            make_ins_at_coord("C".to_string(), Coord { x: 10410, y: 13777 }),
+        ]);
+
+        let ins = Instruction {
+            element: "SHOVEL".to_string(),
+            condition: Condition::Between {
+                first: "F".to_string(),
+                second: "C".to_string(),
+            },
+        };
+
+        let res = solver.solve_instruction(&ins);
+
+        assert_eq!(res, Coord { x: 10185, y: 13797 });
+    }
+
+    fn make_ins_at_coord(element: Element, coord: Coord) -> Instruction {
+        Instruction {
+            element,
+            condition: Condition::At {
+                x: coord.x,
+                y: coord.y,
+            },
+        }
+    }
+}
