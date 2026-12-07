@@ -1,7 +1,12 @@
 use crate::models::{self, *};
 
 pub fn parse(str: &str) {
-    str.split('\n');
+    let instructions: Vec<Instruction> = str.split('\n').map(parse_line).collect();
+}
 
-    let instructions: Vec<Instruction> = Vec::new();
+fn parse_line(line: &str) -> Instruction {
+    Instruction {
+        element: String::from("lol"),
+        condition: Condition::At { x: 3, y: 2 },
+    }
 }

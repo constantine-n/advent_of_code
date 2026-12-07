@@ -1,8 +1,8 @@
 pub type Element = String;
 
 pub struct Instruction {
-    element: Element,
-    condition: Condition,
+    pub element: Element,
+    pub condition: Condition,
 }
 
 pub enum Condition {
