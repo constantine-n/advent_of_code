@@ -5,6 +5,7 @@ use std::{
     ffi::os_str::Display,
     fmt,
     mem::swap,
+    panic,
 };
 
 use crate::parser::MatchResult::{HorizontalMismatch, VerticalMismatch};
@@ -71,6 +72,10 @@ pub fn parse(str: &str) -> Graph {
             MatchResult::Match => break,
         }
     }
+
+    let coordinates = get_2026_coordinates(&field);
+
+    println!("res {coordinates}");
     for coord in get_real_coords(&field) {
         println!("coord {coord}");
     }
@@ -94,10 +99,11 @@ fn parse_graph(str: &str) -> Graph {
 
 fn target_coords() -> Vec<Coord> {
     Vec::from([
-        Coord { x: 47, y: 30 },
-        Coord { x: 29, y: 59 },
-        Coord { x: 56, y: 35 },
-    ])
+          Coord { x: 47, y: 30 },
+          Coord { x: 29, y: 59 },
+          Coord { x: 56, y: 35 },
+      ])
+
 }
 
 fn match_coords(field: &Field) -> MatchResult {
@@ -145,6 +151,18 @@ fn get_real_coords(field: &Field) -> Vec<Coord> {
     }
 
     panic!("no id");
+}
+
+fn get_2026_coordinates(field: &Field) -> Coord {
+    for (x, col) in field.iter().enumerate() {
+        for (y, el) in col.iter().enumerate() {
+            if *el == 2026 {
+                return Coord { x, y };
+            }
+        }
+    }
+
+    panic!("WTF");
 }
 
 fn find_middle_node(field: &Field) -> u32 {
