@@ -2,6 +2,7 @@ use std::io::{self, Read};
 
 mod models;
 mod parser;
+mod solver;
 
 fn main() {
     let mut input = String::new();
@@ -10,7 +11,9 @@ fn main() {
 
     let instructions = parser::parse(&input);
 
-    for instruction in instructions {
+    for instruction in &instructions {
         println!("{instruction}");
     }
+
+    solver::solve(&instructions);
 }
