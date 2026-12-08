@@ -1,6 +1,6 @@
-use std::sync::LazyLock;
+use std::{collections::HashSet, hash::Hash, sync::LazyLock};
 
-use crate::models::{self, *};
+use crate::models::{self, Condition::Between, *};
 use regex::Regex;
 
 static AT_REGEX: LazyLock<Regex> =
@@ -12,7 +12,8 @@ static BETWEEN_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$").unwrap());
 
 pub fn parse(str: &str) -> Vec<Instruction> {
-    str.split('\n')
+    let mut instructions: Vec<Instruction> = str
+        .split('\n')
         .filter(|e| !e.is_empty())
         .map(parse_line)
         .into_iter()
@@ -36,7 +37,51 @@ pub fn parse(str: &str) -> Vec<Instruction> {
             }
             Condition::Opposite { opposite, center } => vec![ins],
         })
-        .collect()
+        .collect();
+
+    println!("checking");
+    for instruction in &instructions {
+        if let Condition::Between { first, second } = &instruction.condition {
+            let all: HashSet<Element> = HashSet::from([
+                instruction.element.to_string(),
+                first.to_string(),
+                second.to_string(),
+            ]);
+
+            let found_it = instructions.iter().find(|e| match &e.condition {
+                Condition::Between { first, second } => {
+                    let all_internal: HashSet<Element> = HashSet::from([
+                        first.to_string(),
+                        second.to_string(),
+                        e.element.to_string(),
+                    ]);
+
+                    let count = all_internal.intersection(&all).count();
+
+                    if count == 2 && e.element != instruction.element {
+                        println!("HOBA {count} {} {}", e.element, instruction.element);
+                    }
+
+                    if count == 1 && e.element == instruction.element {
+                        println!("CENTER {}", e.element);
+                    }
+
+                    false
+                }
+                _ => false,
+            });
+
+            /*
+                        if !found_it.is_none() {
+                            println!("YES!!!!!");
+                        } else {
+                            println!("no...");
+                        }
+            */
+        }
+    }
+
+    instructions
 }
 
 fn parse_line(line: &str) -> Instruction {
@@ -139,3 +184,28 @@ fn build_between_instructions(
         },
     ]
 }
+
+/*
+    for instruction in &instructions {
+        if let Condition::Between { first, second } = &instruction.condition {
+            let all: HashSet<Element> = HashSet::from([
+                instruction.element.to_string(),
+                first.to_string(),
+                second.to_string(),
+            ]);
+
+            let found_it = instructions.iter().find(|e| match &e.condition {
+                Condition::From { element, dx, dy } => all.contains(&e.element),
+                _ => false,
+            });
+
+            if !found_it.is_none() {
+                println!("YES!!!!!");
+            } else {
+                println!("no...");
+            }
+        }
+    }
+
+
+*/
