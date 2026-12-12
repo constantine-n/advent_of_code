@@ -39,6 +39,7 @@ pub fn parse(str: &str) -> Vec<Instruction> {
         })
         .collect();
 
+    parse_crosses(&instructions);
     println!("checking");
     instructions
 }
@@ -65,10 +66,9 @@ fn parse_crosses(instructions: &Vec<Instruction>) {
         })
         .collect();
 
-    let _crosses: HashSet<Cross> = nodes.iter().filter_map(|node| {
+    let crosses: HashSet<Cross> = nodes.iter().filter_map(|node| {
         let candidate = nodes.iter().find(|candidate| {
-            candidate.all().intersection(&node.all()).count() == 1
-            && node.center != candidate.center
+            node.center == candidate.center && candidate.all().intersection(&node.all()).count() == 1
         });
         if let Some(candidate) = candidate {
             let base_1 = node;
@@ -79,46 +79,7 @@ fn parse_crosses(instructions: &Vec<Instruction>) {
         }
     }).collect();
 
-    for instruction in instructions {
-        if let Condition::Between { first, second } = &instruction.condition {
-            let all: HashSet<Element> = HashSet::from([
-                instruction.element.to_string(),
-                first.to_string(),
-                second.to_string(),
-            ]);
-
-//             let found_it = instructions.iter().filter_map(|e| match &e.condition {
-//                 Condition::Between { first, second } => {
-//                     let all_internal: HashSet<Element> = HashSet::from([
-//                         first.to_string(),
-//                         second.to_string(),
-//                         e.element.to_string(),
-//                     ]);
-//
-//                     let count = all_internal.intersection(&all).count();
-//
-//                     if count == 2 && e.element != instruction.element {
-//                         println!("HOBA {count} {} {}", e.element, instruction.element);
-//                     }
-//
-//                     if count == 1 && e.element == instruction.element {
-//                         println!("CENTER {}", e.element);
-//                     }
-//
-//                     None
-//                 }
-//                 _ => None,
-//             });
-
-            /*
-                        if !found_it.is_none() {
-                            println!("YES!!!!!");
-                        } else {
-                            println!("no...");
-                        }
-            */
-        }
-    }
+    println!("crosses {}", crosses.len());
 }
 
 fn parse_at_instr(line: &str) -> Instruction {
