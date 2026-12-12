@@ -53,7 +53,7 @@ fn parse_line(line: &str) -> Instruction {
     }
 }
 
-fn parse_crosses(instructions: &Vec<Instruction>) {
+fn parse_crosses(instructions: &Vec<Instruction>) -> HashSet<Cross> {
     let nodes: Vec<CrossNode> = instructions
         .iter()
         .filter_map(|ins| match &ins.condition {
@@ -66,20 +66,111 @@ fn parse_crosses(instructions: &Vec<Instruction>) {
         })
         .collect();
 
-    let crosses: HashSet<Cross> = nodes.iter().filter_map(|node| {
-        let candidate = nodes.iter().find(|candidate| {
-            node.center == candidate.center && candidate.all().intersection(&node.all()).count() == 1
-        });
-        if let Some(candidate) = candidate {
-            let base_1 = node;
-            let base_2 = candidate;
-            Some(Cross { base_1: base_1.clone(), base_2: base_2.clone() })
-        } else {
-            None
-        }
-    }).collect();
+    let crosses: HashSet<Cross> = nodes
+        .iter()
+        .filter_map(|node| {
+            let candidate = nodes.iter().find(|candidate| {
+                node.center == candidate.center
+                    && candidate.all().intersection(&node.all()).count() == 1
+            });
+            if let Some(candidate) = candidate {
+                let base_1 = node;
+                let base_2 = candidate;
+                let base_1_bot_extension = extend_line(
+                    &Vec::from([base_1.center.clone(), base_1.second.clone()]),
+                    &nodes,
+                    base_1.first.clone(),
+                );
 
+                let base_1_top_extension = extend_line(
+                    &Vec::from([base_1.first.clone(), base_1.center.clone()]),
+                    &nodes,
+                    base_1.second.clone(),
+                );
+
+                let base_2_bot_extension = extend_line(
+                    &Vec::from([base_2.center.clone(), base_2.second.clone()]),
+                    &nodes,
+                    base_2.first.clone(),
+                );
+
+                let base_2_top_extension = extend_line(
+                    &Vec::from([base_2.first.clone(), base_2.center.clone()]),
+                    &nodes,
+                    base_2.second.clone(),
+                );
+
+                Some(Cross {
+                    base_1: base_1.clone(),
+                    base_2: base_2.clone(),
+                    base_1_bot_extension,
+                    base_1_top_extension,
+                    base_2_bot_extension,
+                    base_2_top_extension,
+                })
+            } else {
+                None
+            }
+        })
+        .map(|cross| extend_cross(cross, &nodes))
+        .collect();
+
+    println!("==============");
     println!("crosses {}", crosses.len());
+    for cross in &crosses {
+        println!(
+            "{} {} {} {} {}",
+            cross.base_1.center,
+            cross.base_1_bot_extension.len(),
+            cross.base_1_top_extension.len(),
+            cross.base_2_bot_extension.len(),
+            cross.base_2_top_extension.len()
+        )
+    }
+    println!("==============");
+
+    crosses
+}
+
+fn extend_cross(cross: Cross, nodes: &Vec<CrossNode>) -> Cross {
+    cross
+}
+
+fn extend_line(line: &Vec<Element>, nodes: &Vec<CrossNode>, exclude: Element) -> Vec<Element> {
+    let mut extended = line.clone();
+    if line.len() < 2 {
+        return extended;
+    }
+
+    let mut current_i = 1;
+    loop {
+        let mut previous: Element = line[current_i - 1].clone();
+        let mut current: Element = line[current_i].clone();
+
+        let next = nodes.iter().find_map(|node| {
+            let all = node.all();
+            let cur = HashSet::from([previous.clone(), current.clone()]);
+            let mut diff = all.difference(&cur);
+
+            if all.contains(&exclude) || diff.clone().count() != 1 {
+                return None;
+            }
+
+            if let Some(next) = diff.next() {
+                return Some(next.clone());
+            }
+
+            None
+        });
+
+        if let Some(next) = next {
+            extended.push(next.clone());
+        } else {
+            break;
+        }
+    }
+
+    extended
 }
 
 fn parse_at_instr(line: &str) -> Instruction {

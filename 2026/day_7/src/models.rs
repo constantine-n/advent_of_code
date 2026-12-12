@@ -27,6 +27,11 @@ pub struct Coord {
 pub struct Cross {
     pub base_1: CrossNode,
     pub base_2: CrossNode,
+
+    pub base_1_top_extension: Vec<Element>,
+    pub base_2_top_extension: Vec<Element>,
+    pub base_1_bot_extension: Vec<Element>,
+    pub base_2_bot_extension: Vec<Element>,
 }
 
 #[derive(Clone, Hash, Eq, PartialEq, Debug)]
