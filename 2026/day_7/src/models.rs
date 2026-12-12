@@ -1,4 +1,5 @@
 use core::fmt;
+use std::collections::HashSet;
 
 pub type Element = String;
 
@@ -20,6 +21,35 @@ pub enum Condition {
 pub struct Coord {
     pub x: i32,
     pub y: i32,
+}
+
+#[derive(Clone, Eq, Hash, PartialEq, Debug)]
+pub struct Cross {
+    pub base_1: CrossNode,
+    pub base_2: CrossNode,
+}
+
+#[derive(Clone, Hash, Eq, PartialEq, Debug)]
+pub struct CrossNode {
+    pub center: Element,
+    pub first: Element,
+    pub second: Element,
+}
+
+impl Cross {
+    fn center(&self) -> Element {
+        self.base_1.center.clone()
+    }
+}
+
+impl CrossNode {
+    pub fn all(&self) -> HashSet<Element> {
+        HashSet::from([
+            self.center.to_string(),
+            self.first.to_string(),
+            self.second.to_string(),
+        ])
+    }
 }
 
 impl Condition {
